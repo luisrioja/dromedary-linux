@@ -1,0 +1,4 @@
+{"subsonic-response":{"status":"ok","version":"1.16.1","type":"navidrome","serverVersion":"0.53.3","openSubsonic":true,
+"album":{"id":"al-1","name":"Random Access Memories","artist":"Daft Punk","artistId":"ar-1","coverArt":"al-1","songCount":2,"duration":644,"year":2013,"genre":"Electronic","created":"2024-03-01T10:00:00.123Z",
+"song":[{"id":"s-1","title":"Give Life Back to Music","album":"Random Access Memories","albumId":"al-1","artist":"Daft Punk","artistId":"ar-1","track":1,"discNumber":1,"duration":275,"bitRate":1011,"suffix":"flac","size":34000000},
+{"id":"s-2","title":"The Game of Love","album":"Random Access Memories","albumId":"al-1","artist":"Daft Punk","track":2,"duration":369,"starred":"2025-01-02T03:04:05Z"}]}}}

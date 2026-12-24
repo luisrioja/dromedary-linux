@@ -1,0 +1,40 @@
+# Builds the last commit of this checkout:  cd packaging/git && makepkg -si
+pkgname=dromedary-git
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Native music player for Navidrome, with Lidarr and Audiobookshelf integration (development version)'
+arch=(x86_64 aarch64)
+url='https://github.com/luisrioja/dromedary-linux'
+license=('GPL-3.0-or-later AND ISC')
+depends=(glib2 glibc graphene gtk4 hicolor-icon-theme libadwaita libgcc libsecret mpv pango)
+makedepends=(cargo git)
+optdepends=('gnome-keyring: keep the passwords in the system keyring'
+            'playerctl: control playback from scripts and bars')
+provides=(dromedary)
+conflicts=(dromedary)
+options=(!lto !debug)
+source=("checkout::git+file://$(git -C "${startdir:-.}" rev-parse --show-toplevel)")
+b2sums=(SKIP)
+
+pkgver() {
+    cd checkout
+    printf '%s.r%s.g%s' "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" \
+        "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+prepare() {
+    cd checkout
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd checkout
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    cargo build --frozen --release
+}
+
+package() {
+    cd checkout
+    packaging/install-files.sh target/release/dromedary /usr "$pkgdir"
+}

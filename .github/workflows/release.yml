@@ -1,0 +1,74 @@
+# Pushing a tag like v1.2.0 tests it, makes the GitHub release and publishes the package to the AUR.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    env:
+      DROMEDARY_AO: "null"
+      DROMEDARY_NO_KEYRING: "1"
+    steps:
+      - run: pacman -Syu --noconfirm --needed git rust gtk4 libadwaita mpv libsecret
+      - uses: actions/checkout@v5
+      - name: The tag must match Cargo.toml
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+      - run: cargo test --locked
+      - name: Build the package exactly as an AUR user would
+        run: packaging/aur/prepare.sh "${GITHUB_REF_NAME#v}" aur --build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aur
+          path: aur/
+          include-hidden-files: true
+
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  aur:
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aur
+          path: aur/
+      - name: Publish to the AUR
+        env:
+          # The private half of a key made only for this: Settings → Secrets → Actions.
+          AUR_SSH_KEY: ${{ secrets.AUR_SSH_KEY }}
+          # Published at https://aur.archlinux.org
+          AUR_FINGERPRINT: SHA256:RFzBCUItH9LZS0cKB5UE6ceAYhBD5C8GeOBip8Z11+4
+        run: |
+          if [ -z "$AUR_SSH_KEY" ]; then
+            echo "::notice::No AUR_SSH_KEY secret: the package was not published to the AUR."
+            exit 0
+          fi
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$AUR_SSH_KEY" > ~/.ssh/aur
+          ssh-keyscan -t ed25519 aur.archlinux.org > ~/.ssh/known_hosts 2>/dev/null
+          ssh-keygen -lf ~/.ssh/known_hosts | grep -qF " $AUR_FINGERPRINT "
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur -o IdentitiesOnly=yes"
+          git clone ssh://aur@aur.archlinux.org/dromedary.git published
+          cp aur/PKGBUILD aur/.SRCINFO aur/LICENSE published/
+          cd published
+          git config user.name luisrioja
+          git config user.email luisrioja@users.noreply.github.com
+          git add PKGBUILD .SRCINFO LICENSE
+          git diff --cached --quiet || git commit -m "Update to ${GITHUB_REF_NAME#v}"
+          git push origin HEAD:master

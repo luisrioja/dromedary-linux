@@ -1,0 +1,49 @@
+[Desktop Entry]
+Type=Application
+Name=Dromedary
+GenericName=Music Player
+GenericName[es]=Reproductor de música
+GenericName[de]=Musikplayer
+GenericName[nl]=Muziekspeler
+Comment=Listen to your Navidrome library, internet radio and podcasts
+Comment[es]=Escucha tu biblioteca de Navidrome, la radio y tus podcasts
+Comment[de]=Höre deine Navidrome-Mediathek, Internetradio und Podcasts
+Comment[nl]=Luister naar je Navidrome-bibliotheek, internetradio en podcasts
+Exec=dromedary %u
+Icon=com.luisrioja.Dromedary
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.luisrioja.Dromedary
+SingleMainWindow=true
+Categories=AudioVideo;Audio;Player;GTK;
+Keywords=navidrome;subsonic;lidarr;audiobookshelf;podcast;radio;music;música;musik;muziek;
+MimeType=x-scheme-handler/dromedary;
+Actions=toggle;next;shuffle;search;
+
+[Desktop Action toggle]
+Name=Play or Pause
+Name[es]=Reproducir o pausar
+Name[de]=Wiedergabe oder Pause
+Name[nl]=Afspelen of pauzeren
+Exec=dromedary toggle
+
+[Desktop Action next]
+Name=Next
+Name[es]=Siguiente
+Name[de]=Weiter
+Name[nl]=Volgende
+Exec=dromedary next
+
+[Desktop Action shuffle]
+Name=Shuffle the Library
+Name[es]=Biblioteca en aleatorio
+Name[de]=Mediathek zufällig wiedergeben
+Name[nl]=Bibliotheek in willekeurige volgorde
+Exec=dromedary shuffle-library
+
+[Desktop Action search]
+Name=Search
+Name[es]=Buscar
+Name[de]=Suchen
+Name[nl]=Zoeken
+Exec=dromedary open search

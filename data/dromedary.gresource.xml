@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/com/luisrioja/Dromedary">
+    <file>style.css</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-album-symbolic.svg">icons/dromedary-album-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-back-15-symbolic.svg">icons/dromedary-back-15-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-bell-filled-symbolic.svg">icons/dromedary-bell-filled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-bell-symbolic.svg">icons/dromedary-bell-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-bookmark-symbolic.svg">icons/dromedary-bookmark-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-check-circle-symbolic.svg">icons/dromedary-check-circle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-check-symbolic.svg">icons/dromedary-check-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-clock-symbolic.svg">icons/dromedary-clock-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-close-down-symbolic.svg">icons/dromedary-close-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-down-symbolic.svg">icons/dromedary-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-download-symbolic.svg">icons/dromedary-download-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-filter-symbolic.svg">icons/dromedary-filter-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-forward-30-symbolic.svg">icons/dromedary-forward-30-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-go-symbolic.svg">icons/dromedary-go-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-grip-symbolic.svg">icons/dromedary-grip-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-guitar-symbolic.svg">icons/dromedary-guitar-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-home-symbolic.svg">icons/dromedary-home-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-library-symbolic.svg">icons/dromedary-library-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-lyrics-symbolic.svg">icons/dromedary-lyrics-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-microphone-symbolic.svg">icons/dromedary-microphone-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-more-symbolic.svg">icons/dromedary-more-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-new-symbolic.svg">icons/dromedary-new-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-next-symbolic.svg">icons/dromedary-next-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-note-symbolic.svg">icons/dromedary-note-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-offline-symbolic.svg">icons/dromedary-offline-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-output-symbolic.svg">icons/dromedary-output-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-pause-symbolic.svg">icons/dromedary-pause-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-pin-symbolic.svg">icons/dromedary-pin-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-play-circle-symbolic.svg">icons/dromedary-play-circle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-play-symbolic.svg">icons/dromedary-play-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-playlist-symbolic.svg">icons/dromedary-playlist-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-plus-symbolic.svg">icons/dromedary-plus-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-podcast-symbolic.svg">icons/dromedary-podcast-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-previous-symbolic.svg">icons/dromedary-previous-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-queue-symbolic.svg">icons/dromedary-queue-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-radio-symbolic.svg">icons/dromedary-radio-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-refresh-symbolic.svg">icons/dromedary-refresh-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-repeat-one-symbolic.svg">icons/dromedary-repeat-one-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-repeat-symbolic.svg">icons/dromedary-repeat-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-search-symbolic.svg">icons/dromedary-search-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-server-symbolic.svg">icons/dromedary-server-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-settings-symbolic.svg">icons/dromedary-settings-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-shuffle-symbolic.svg">icons/dromedary-shuffle-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-sidebar-symbolic.svg">icons/dromedary-sidebar-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-sliders-symbolic.svg">icons/dromedary-sliders-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-speaker-symbolic.svg">icons/dromedary-speaker-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-star-filled-symbolic.svg">icons/dromedary-star-filled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-star-symbolic.svg">icons/dromedary-star-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-stop-symbolic.svg">icons/dromedary-stop-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-trash-symbolic.svg">icons/dromedary-trash-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-up-symbolic.svg">icons/dromedary-up-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-upgrade-symbolic.svg">icons/dromedary-upgrade-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-warning-symbolic.svg">icons/dromedary-warning-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-waveform-symbolic.svg">icons/dromedary-waveform-symbolic.svg</file>
+  </gresource>
+</gresources>

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for new podcast episodes in Dromedary every 30 minutes
+
+[Timer]
+OnStartupSec=3min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

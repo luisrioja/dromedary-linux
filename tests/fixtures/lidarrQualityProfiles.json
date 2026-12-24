@@ -1,0 +1,5 @@
+[{"id":1,"name":"Lossless","upgradeAllowed":true,"cutoff":6,"items":[
+{"quality":{"id":1,"name":"MP3-192"},"items":[],"allowed":false},
+{"name":"High Quality Lossy","items":[{"quality":{"id":2,"name":"MP3-320"},"items":[],"allowed":true}],"allowed":true,"id":1000},
+{"quality":{"id":6,"name":"FLAC"},"items":[],"allowed":true},
+{"quality":{"id":21,"name":"FLAC 24bit"},"items":[],"allowed":true}]}]

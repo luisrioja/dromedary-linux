@@ -1,0 +1,1346 @@
+{
+  "strings": {
+    "%@": {
+      "en": "%@",
+      "de": "%@",
+      "nl": "%@"
+    },
+    "%@ (%@ libres)": {
+      "en": "%@ (%@ free)",
+      "de": "%@ (%@ frei)",
+      "nl": "%@ (%@ vrij)"
+    },
+    "%@ no está configurado": {
+      "en": "%@ isn't set up",
+      "de": "%@ ist nicht eingerichtet",
+      "nl": "%@ is niet ingesteld"
+    },
+    "%@ no está configurado. Añádelo en Ajustes.": {
+      "en": "%@ isn't set up. Add it in Settings.",
+      "de": "%@ ist nicht eingerichtet. Füge es in den Einstellungen hinzu.",
+      "nl": "%@ is niet ingesteld. Voeg het toe in Instellingen."
+    },
+    "%lld": {
+      "en": "%lld",
+      "de": "%lld",
+      "nl": "%lld"
+    },
+    "%lld de %lld resultados": {
+      "en": "%lld of %lld results",
+      "de": "%lld von %lld Ergebnissen",
+      "nl": "%lld van %lld resultaten"
+    },
+    "128 kbps": {
+      "en": "128 kbps",
+      "de": "128 kbit/s",
+      "nl": "128 kbps"
+    },
+    "192 kbps": {
+      "en": "192 kbps",
+      "de": "192 kbit/s",
+      "nl": "192 kbps"
+    },
+    "256 kbps": {
+      "en": "256 kbps",
+      "de": "256 kbit/s",
+      "nl": "256 kbps"
+    },
+    "320 kbps": {
+      "en": "320 kbps",
+      "de": "320 kbit/s",
+      "nl": "320 kbps"
+    },
+    "A continuación": {
+      "en": "Up Next",
+      "de": "Als Nächstes",
+      "nl": "Hierna"
+    },
+    "API Key": {
+      "en": "API Key",
+      "de": "API-Schlüssel",
+      "nl": "API-sleutel"
+    },
+    "Abrir el reproductor": {
+      "en": "Open the player",
+      "de": "Player öffnen",
+      "nl": "Speler openen"
+    },
+    "Activar aleatorio": {
+      "en": "Turn On Shuffle",
+      "de": "Zufallswiedergabe ein",
+      "nl": "Shuffle aan"
+    },
+    "Actualiza automáticamente a mejor calidad": {
+      "en": "Automatically upgrades to better quality",
+      "de": "Wird automatisch auf bessere Qualität aktualisiert",
+      "nl": "Wordt automatisch geüpgraded naar betere kwaliteit"
+    },
+    "Actualizar": {
+      "en": "Refresh",
+      "de": "Aktualisieren",
+      "nl": "Vernieuwen"
+    },
+    "Ajusta los filtros o muestra los rechazados.": {
+      "en": "Adjust the filters or show rejected releases.",
+      "de": "Passe die Filter an oder zeige abgelehnte Releases.",
+      "nl": "Pas de filters aan of toon afgewezen releases."
+    },
+    "Ajustes": {
+      "en": "Settings",
+      "de": "Einstellungen",
+      "nl": "Instellingen"
+    },
+    "Aleatorio": {
+      "en": "Shuffle",
+      "de": "Zufällig",
+      "nl": "Shuffle"
+    },
+    "Amarillo": {
+      "en": "Yellow",
+      "de": "Gelb",
+      "nl": "Geel"
+    },
+    "Anterior": {
+      "en": "Previous",
+      "de": "Zurück",
+      "nl": "Vorige"
+    },
+    "Antigüedad": {
+      "en": "Age",
+      "de": "Alter",
+      "nl": "Leeftijd"
+    },
+    "Apariencia": {
+      "en": "Appearance",
+      "de": "Erscheinungsbild",
+      "nl": "Weergave"
+    },
+    "Artista": {
+      "en": "Artist",
+      "de": "Künstler",
+      "nl": "Artiest"
+    },
+    "Artista añadido. Lidarr empezará a buscar.": {
+      "en": "Artist added. Lidarr will start searching.",
+      "de": "Künstler hinzugefügt. Lidarr beginnt mit der Suche.",
+      "nl": "Artiest toegevoegd. Lidarr gaat zoeken."
+    },
+    "Artistas": {
+      "en": "Artists",
+      "de": "Künstler",
+      "nl": "Artiesten"
+    },
+    "Artistas, álbumes, canciones…": {
+      "en": "Artists, albums, songs…",
+      "de": "Künstler, Alben, Titel …",
+      "nl": "Artiesten, albums, nummers…"
+    },
+    "Audiobookshelf no devolvió token": {
+      "en": "Audiobookshelf didn't return a token",
+      "de": "Audiobookshelf hat kein Token zurückgegeben",
+      "nl": "Audiobookshelf gaf geen token terug"
+    },
+    "Avanzar 30 segundos": {
+      "en": "Skip forward 30 seconds",
+      "de": "30 Sekunden vorspulen",
+      "nl": "30 seconden vooruitspoelen"
+    },
+    "Avisarme de nuevos episodios": {
+      "en": "Notify me of new episodes",
+      "de": "Bei neuen Folgen benachrichtigen",
+      "nl": "Meld nieuwe afleveringen"
+    },
+    "Azul": {
+      "en": "Blue",
+      "de": "Blau",
+      "nl": "Blauw"
+    },
+    "Añade el servidor en Ajustes.": {
+      "en": "Add the server in Settings.",
+      "de": "Füge den Server in den Einstellungen hinzu.",
+      "nl": "Voeg de server toe in Instellingen."
+    },
+    "Añade emisoras de radio en la interfaz web de Navidrome.": {
+      "en": "Add radio stations in Navidrome's web interface.",
+      "de": "Füge Radiosender in der Weboberfläche von Navidrome hinzu.",
+      "nl": "Voeg radiozenders toe in de webinterface van Navidrome."
+    },
+    "Añadido a Favoritos": {
+      "en": "Added to Favorites",
+      "de": "Zu Favoriten hinzugefügt",
+      "nl": "Toegevoegd aan Favorieten"
+    },
+    "Añadido recientemente": {
+      "en": "Recently Added",
+      "de": "Kürzlich hinzugefügt",
+      "nl": "Recent toegevoegd"
+    },
+    "Añadiendo…": {
+      "en": "Adding…",
+      "de": "Wird hinzugefügt …",
+      "nl": "Toevoegen…"
+    },
+    "Añadir": {
+      "en": "Add",
+      "de": "Hinzufügen",
+      "nl": "Voeg toe"
+    },
+    "Añadir a Lidarr": {
+      "en": "Add to Lidarr",
+      "de": "Zu Lidarr hinzufügen",
+      "nl": "Aan Lidarr toevoegen"
+    },
+    "Añadir artista a Lidarr": {
+      "en": "Add Artist to Lidarr",
+      "de": "Künstler zu Lidarr hinzufügen",
+      "nl": "Artiest aan Lidarr toevoegen"
+    },
+    "Barra lateral": {
+      "en": "Sidebar",
+      "de": "Seitenleiste",
+      "nl": "Zijbalk"
+    },
+    "Biblioteca": {
+      "en": "Library",
+      "de": "Mediathek",
+      "nl": "Bibliotheek"
+    },
+    "Borrar": {
+      "en": "Clear",
+      "de": "Löschen",
+      "nl": "Wis"
+    },
+    "Busca música nueva": {
+      "en": "Find new music",
+      "de": "Neue Musik finden",
+      "nl": "Vind nieuwe muziek"
+    },
+    "Buscando en los indexadores…": {
+      "en": "Searching the indexers…",
+      "de": "Indexer werden durchsucht …",
+      "nl": "Indexers doorzoeken…"
+    },
+    "Buscar": {
+      "en": "Search",
+      "de": "Suchen",
+      "nl": "Zoek"
+    },
+    "Buscar artistas o álbumes para descargar": {
+      "en": "Search artists or albums to download",
+      "de": "Künstler oder Alben zum Laden suchen",
+      "nl": "Zoek artiesten of albums om te downloaden"
+    },
+    "Buscar en artistas": {
+      "en": "Search artists",
+      "de": "Künstler durchsuchen",
+      "nl": "Zoek in artiesten"
+    },
+    "Buscar mejor calidad": {
+      "en": "Search for Better Quality",
+      "de": "Bessere Qualität suchen",
+      "nl": "Zoek betere kwaliteit"
+    },
+    "Buscar y descargar ahora": {
+      "en": "Search and download now",
+      "de": "Jetzt suchen und laden",
+      "nl": "Nu zoeken en downloaden"
+    },
+    "Buscar álbumes que faltan": {
+      "en": "Search for Missing Albums",
+      "de": "Fehlende Alben suchen",
+      "nl": "Zoek ontbrekende albums"
+    },
+    "Buscar álbumes que faltan ahora": {
+      "en": "Search for missing albums now",
+      "de": "Fehlende Alben jetzt suchen",
+      "nl": "Nu ontbrekende albums zoeken"
+    },
+    "Búsqueda automática enviada. Sigue el progreso en Descargas.": {
+      "en": "Automatic search sent. Follow the progress in Downloads.",
+      "de": "Automatische Suche gesendet. Verfolge den Fortschritt unter „Downloads“.",
+      "nl": "Automatische zoekopdracht verstuurd. Volg de voortgang in Downloads."
+    },
+    "Búsqueda enviada a Lidarr.": {
+      "en": "Search sent to Lidarr.",
+      "de": "Suche an Lidarr gesendet.",
+      "nl": "Zoekopdracht naar Lidarr verstuurd."
+    },
+    "Búsqueda interactiva": {
+      "en": "Interactive Search",
+      "de": "Interaktive Suche",
+      "nl": "Interactief zoeken"
+    },
+    "Calidad": {
+      "en": "Quality",
+      "de": "Qualität",
+      "nl": "Kwaliteit"
+    },
+    "Calidad en streaming": {
+      "en": "Streaming Quality",
+      "de": "Streaming-Qualität",
+      "nl": "Streamingkwaliteit"
+    },
+    "Calidad y destino": {
+      "en": "Quality and Destination",
+      "de": "Qualität und Ziel",
+      "nl": "Kwaliteit en bestemming"
+    },
+    "Cambiar repetición": {
+      "en": "Change Repeat",
+      "de": "Wiederholen ändern",
+      "nl": "Herhalen wijzigen"
+    },
+    "Cancelar": {
+      "en": "Cancel",
+      "de": "Abbrechen",
+      "nl": "Annuleer"
+    },
+    "Canciones": {
+      "en": "Songs",
+      "de": "Titel",
+      "nl": "Nummers"
+    },
+    "Canciones top": {
+      "en": "Top Songs",
+      "de": "Top-Titel",
+      "nl": "Topnummers"
+    },
+    "Capturado": {
+      "en": "Grabbed",
+      "de": "Erfasst",
+      "nl": "Opgehaald"
+    },
+    "Cargando…": {
+      "en": "Loading…",
+      "de": "Wird geladen …",
+      "nl": "Laden…"
+    },
+    "Carpeta raíz": {
+      "en": "Root Folder",
+      "de": "Stammordner",
+      "nl": "Hoofdmap"
+    },
+    "Cerrar": {
+      "en": "Close",
+      "de": "Schließen",
+      "nl": "Sluit"
+    },
+    "Claro": {
+      "en": "Light",
+      "de": "Hell",
+      "nl": "Licht"
+    },
+    "Color de acento": {
+      "en": "Accent Color",
+      "de": "Akzentfarbe",
+      "nl": "Accentkleur"
+    },
+    "Completado": {
+      "en": "Completed",
+      "de": "Abgeschlossen",
+      "nl": "Voltooid"
+    },
+    "Conectado": {
+      "en": "Connected",
+      "de": "Verbunden",
+      "nl": "Verbonden"
+    },
+    "Conectando…": {
+      "en": "Connecting…",
+      "de": "Verbindung wird hergestellt …",
+      "nl": "Verbinden…"
+    },
+    "Continuar escuchando": {
+      "en": "Continue Listening",
+      "de": "Weiterhören",
+      "nl": "Verder luisteren"
+    },
+    "Contraseña": {
+      "en": "Password",
+      "de": "Passwort",
+      "nl": "Wachtwoord"
+    },
+    "Cualquiera": {
+      "en": "Any",
+      "de": "Beliebig",
+      "nl": "Alle"
+    },
+    "Dejar de fijar": {
+      "en": "Unpin",
+      "de": "Lösen",
+      "nl": "Losmaken"
+    },
+    "Desactivar aleatorio": {
+      "en": "Turn Off Shuffle",
+      "de": "Zufallswiedergabe aus",
+      "nl": "Shuffle uit"
+    },
+    "Desactivar avisos de nuevos episodios": {
+      "en": "Turn off new episode alerts",
+      "de": "Benachrichtigungen zu neuen Folgen deaktivieren",
+      "nl": "Meldingen voor nieuwe afleveringen uitschakelen"
+    },
+    "Descarga": {
+      "en": "Download",
+      "de": "Download",
+      "nl": "Download"
+    },
+    "Descarga álbumes o canciones para escucharlos sin conexión.": {
+      "en": "Download albums or songs to listen offline.",
+      "de": "Lade Alben oder Titel, um sie offline zu hören.",
+      "nl": "Download albums of nummers om offline te luisteren."
+    },
+    "Descargado": {
+      "en": "Downloaded",
+      "de": "Geladen",
+      "nl": "Gedownload"
+    },
+    "Descargando": {
+      "en": "Downloading",
+      "de": "Wird geladen",
+      "nl": "Downloaden"
+    },
+    "Descargando ahora": {
+      "en": "Downloading Now",
+      "de": "Wird gerade geladen",
+      "nl": "Nu aan het downloaden"
+    },
+    "Descargar": {
+      "en": "Download",
+      "de": "Laden",
+      "nl": "Download"
+    },
+    "Descargar %@ · %@": {
+      "en": "Download %@ · %@",
+      "de": "%@ · %@ laden",
+      "nl": "%@ · %@ downloaden"
+    },
+    "Descargas": {
+      "en": "Downloads",
+      "de": "Downloads",
+      "nl": "Downloads"
+    },
+    "Desconocida": {
+      "en": "Unknown",
+      "de": "Unbekannt",
+      "nl": "Onbekend"
+    },
+    "Descubre": {
+      "en": "Discover",
+      "de": "Entdecken",
+      "nl": "Ontdek"
+    },
+    "Descubrir": {
+      "en": "Discover",
+      "de": "Entdecken",
+      "nl": "Ontdek"
+    },
+    "Disco %lld": {
+      "en": "Disc %lld",
+      "de": "CD %lld",
+      "nl": "Schijf %lld"
+    },
+    "Dromedary": {
+      "en": "Dromedary",
+      "de": "Dromedary",
+      "nl": "Dromedary"
+    },
+    "EN DIRECTO": {
+      "en": "LIVE",
+      "de": "LIVE",
+      "nl": "LIVE"
+    },
+    "ESCUCHADO RECIENTEMENTE": {
+      "en": "RECENTLY PLAYED",
+      "de": "ZULETZT GEHÖRT",
+      "nl": "RECENT AFGESPEELD"
+    },
+    "Ediciones": {
+      "en": "Releases",
+      "de": "Veröffentlichungen",
+      "nl": "Uitgaven"
+    },
+    "El color de acento se usa en botones, enlaces y la canción que suena.": {
+      "en": "The accent color is used for buttons, links and the song that's playing.",
+      "de": "Die Akzentfarbe wird für Tasten, Links und den laufenden Titel verwendet.",
+      "nl": "De accentkleur wordt gebruikt voor knoppen, links en het nummer dat speelt."
+    },
+    "El servidor respondió %lld": {
+      "en": "The server responded %lld",
+      "de": "Der Server antwortete mit %lld",
+      "nl": "De server antwoordde %lld"
+    },
+    "Eliminado": {
+      "en": "Deleted",
+      "de": "Gelöscht",
+      "nl": "Verwijderd"
+    },
+    "Eliminar": {
+      "en": "Remove",
+      "de": "Entfernen",
+      "nl": "Verwijder"
+    },
+    "Eliminar descarga": {
+      "en": "Remove Download",
+      "de": "Download entfernen",
+      "nl": "Download verwijderen"
+    },
+    "Emisiones": {
+      "en": "Broadcasts",
+      "de": "Sendungen",
+      "nl": "Uitzendingen"
+    },
+    "Emisoras": {
+      "en": "Stations",
+      "de": "Sender",
+      "nl": "Zenders"
+    },
+    "En Lidarr": {
+      "en": "In Lidarr",
+      "de": "In Lidarr",
+      "nl": "In Lidarr"
+    },
+    "En Lidarr, sin monitorizar": {
+      "en": "In Lidarr, unmonitored",
+      "de": "In Lidarr, nicht überwacht",
+      "nl": "In Lidarr, niet gevolgd"
+    },
+    "En cola": {
+      "en": "Queued",
+      "de": "In Warteschlange",
+      "nl": "In wachtrij"
+    },
+    "En pausa": {
+      "en": "Paused",
+      "de": "Pausiert",
+      "nl": "Gepauzeerd"
+    },
+    "En tu biblioteca": {
+      "en": "In Your Library",
+      "de": "In deiner Mediathek",
+      "nl": "In je bibliotheek"
+    },
+    "Encuentra artistas y álbumes y envíalos a tu servidor con Lidarr.": {
+      "en": "Find artists and albums and send them to your server with Lidarr.",
+      "de": "Finde Künstler und Alben und schicke sie mit Lidarr an deinen Server.",
+      "nl": "Vind artiesten en albums en stuur ze met Lidarr naar je server."
+    },
+    "Enviado a Lidarr. Sigue el progreso en Descargas.": {
+      "en": "Sent to Lidarr. Follow the progress in Downloads.",
+      "de": "An Lidarr gesendet. Verfolge den Fortschritt unter „Downloads“.",
+      "nl": "Naar Lidarr verstuurd. Volg de voortgang in Downloads."
+    },
+    "Enviado al cliente de descargas": {
+      "en": "Sent to the download client",
+      "de": "An den Download-Client gesendet",
+      "nl": "Naar de downloadclient verstuurd"
+    },
+    "Episodio sin audio": {
+      "en": "Episode has no audio",
+      "de": "Folge ohne Audio",
+      "nl": "Aflevering zonder audio"
+    },
+    "Episodios": {
+      "en": "Episodes",
+      "de": "Folgen",
+      "nl": "Afleveringen"
+    },
+    "Error de Subsonic %lld": {
+      "en": "Subsonic error %lld",
+      "de": "Subsonic-Fehler %lld",
+      "nl": "Subsonic-fout %lld"
+    },
+    "Error de búsqueda": {
+      "en": "Search Error",
+      "de": "Suchfehler",
+      "nl": "Zoekfout"
+    },
+    "Escuchado recientemente": {
+      "en": "Recently Played",
+      "de": "Zuletzt gehört",
+      "nl": "Recent afgespeeld"
+    },
+    "Explorar categorías": {
+      "en": "Browse Categories",
+      "de": "Kategorien durchsuchen",
+      "nl": "Blader door categorieën"
+    },
+    "Fallido": {
+      "en": "Failed",
+      "de": "Fehlgeschlagen",
+      "nl": "Mislukt"
+    },
+    "Falló la descarga": {
+      "en": "Download failed",
+      "de": "Download fehlgeschlagen",
+      "nl": "Download mislukt"
+    },
+    "Favoritos": {
+      "en": "Favorites",
+      "de": "Favoriten",
+      "nl": "Favorieten"
+    },
+    "Fijar en Biblioteca": {
+      "en": "Pin to Library",
+      "de": "In Mediathek anheften",
+      "nl": "Vastzetten in Bibliotheek"
+    },
+    "Filtros": {
+      "en": "Filters",
+      "de": "Filter",
+      "nl": "Filters"
+    },
+    "Grafito": {
+      "en": "Graphite",
+      "de": "Graphit",
+      "nl": "Grafiet"
+    },
+    "Guardar y probar conexión": {
+      "en": "Save and Test Connection",
+      "de": "Sichern und Verbindung testen",
+      "nl": "Bewaar en test verbinding"
+    },
+    "Géneros": {
+      "en": "Genres",
+      "de": "Genres",
+      "nl": "Genres"
+    },
+    "Historial": {
+      "en": "History",
+      "de": "Verlauf",
+      "nl": "Geschiedenis"
+    },
+    "Idioma": {
+      "en": "Language",
+      "de": "Sprache",
+      "nl": "Taal"
+    },
+    "Ignorado": {
+      "en": "Ignored",
+      "de": "Ignoriert",
+      "nl": "Genegeerd"
+    },
+    "Importación incompleta": {
+      "en": "Import incomplete",
+      "de": "Import unvollständig",
+      "nl": "Import onvolledig"
+    },
+    "Importado": {
+      "en": "Imported",
+      "de": "Importiert",
+      "nl": "Geïmporteerd"
+    },
+    "Importado recientemente": {
+      "en": "Recently Imported",
+      "de": "Kürzlich importiert",
+      "nl": "Recent geïmporteerd"
+    },
+    "Importando": {
+      "en": "Importing",
+      "de": "Wird importiert",
+      "nl": "Importeren"
+    },
+    "Información": {
+      "en": "About",
+      "de": "Info",
+      "nl": "Info"
+    },
+    "Inicio": {
+      "en": "Home",
+      "de": "Home",
+      "nl": "Home"
+    },
+    "Ir al artista": {
+      "en": "Go to Artist",
+      "de": "Zum Künstler",
+      "nl": "Ga naar artiest"
+    },
+    "Ir al álbum": {
+      "en": "Go to Album",
+      "de": "Zum Album",
+      "nl": "Ga naar album"
+    },
+    "Letra": {
+      "en": "Lyrics",
+      "de": "Liedtext",
+      "nl": "Songtekst"
+    },
+    "Lidarr gestiona la música por álbumes: para una canción suelta, descarga el sencillo o el álbum que la contiene.": {
+      "en": "Lidarr manages music by album: for a single song, download the single or the album that contains it.",
+      "de": "Lidarr verwaltet Musik nach Alben: Für einen einzelnen Titel lädst du die Single oder das Album, auf dem er ist.",
+      "nl": "Lidarr beheert muziek per album: download voor een los nummer de single of het album waarop het staat."
+    },
+    "Lidarr no encontró el artista": {
+      "en": "Lidarr couldn't find the artist",
+      "de": "Lidarr hat den Künstler nicht gefunden",
+      "nl": "Lidarr kon de artiest niet vinden"
+    },
+    "Lidarr no encontró el álbum": {
+      "en": "Lidarr couldn't find the album",
+      "de": "Lidarr hat das Album nicht gefunden",
+      "nl": "Lidarr kon het album niet vinden"
+    },
+    "Lo más escuchado": {
+      "en": "Most Played",
+      "de": "Meistgehört",
+      "nl": "Meest beluisterd"
+    },
+    "Marca con una estrella lo que más te guste y aparecerá aquí.": {
+      "en": "Star what you like most and it will appear here.",
+      "de": "Markiere, was dir am besten gefällt, mit einem Stern, dann erscheint es hier.",
+      "nl": "Geef je favorieten een ster en ze verschijnen hier."
+    },
+    "Marrón": {
+      "en": "Brown",
+      "de": "Braun",
+      "nl": "Bruin"
+    },
+    "Me encanta": {
+      "en": "Love",
+      "de": "Lieblingstitel",
+      "nl": "Favoriet"
+    },
+    "Menta": {
+      "en": "Mint",
+      "de": "Mint",
+      "nl": "Mint"
+    },
+    "Monitorizado · %lld%% descargado": {
+      "en": "Monitored · %lld%% downloaded",
+      "de": "Überwacht · %lld %% geladen",
+      "nl": "Gevolgd · %lld%% gedownload"
+    },
+    "Monitorizar": {
+      "en": "Monitor",
+      "de": "Überwachen",
+      "nl": "Volgen"
+    },
+    "Morado": {
+      "en": "Purple",
+      "de": "Violett",
+      "nl": "Paars"
+    },
+    "Mostrar rechazados": {
+      "en": "Show Rejected",
+      "de": "Abgelehnte anzeigen",
+      "nl": "Afgewezen tonen"
+    },
+    "Mover antes": {
+      "en": "Move Earlier",
+      "de": "Nach vorne",
+      "nl": "Naar voren"
+    },
+    "Mover después": {
+      "en": "Move Later",
+      "de": "Nach hinten",
+      "nl": "Naar achteren"
+    },
+    "Más opciones": {
+      "en": "More Options",
+      "de": "Weitere Optionen",
+      "nl": "Meer opties"
+    },
+    "Nada descargado": {
+      "en": "Nothing Downloaded",
+      "de": "Nichts geladen",
+      "nl": "Niets gedownload"
+    },
+    "Naranja": {
+      "en": "Orange",
+      "de": "Orange",
+      "nl": "Oranje"
+    },
+    "Navidrome es obligatorio. Lidarr activa Novedades y Audiobookshelf, los podcasts y sus avisos de episodios nuevos.": {
+      "en": "Navidrome is required. Lidarr enables New, and Audiobookshelf enables podcasts and new episode alerts.",
+      "de": "Navidrome ist erforderlich. Lidarr aktiviert „Neu“, Audiobookshelf die Podcasts und Benachrichtigungen zu neuen Folgen.",
+      "nl": "Navidrome is verplicht. Lidarr activeert Nieuw, Audiobookshelf de podcasts en meldingen voor nieuwe afleveringen."
+    },
+    "Ninguno": {
+      "en": "None",
+      "de": "Keine",
+      "nl": "Geen"
+    },
+    "No hay descargas en curso": {
+      "en": "No downloads in progress",
+      "de": "Keine laufenden Downloads",
+      "nl": "Geen downloads bezig"
+    },
+    "No hay llavero del sistema: la contraseña se guarda en un archivo que solo tú puedes leer.": {
+      "en": "There is no system keyring: the password is stored in a file only you can read.",
+      "de": "Es gibt keinen Schlüsselbund im System: Das Passwort liegt in einer Datei, die nur du lesen kannst.",
+      "nl": "Er is geen systeemsleutelhanger: het wachtwoord staat in een bestand dat alleen jij kunt lezen."
+    },
+    "No se pudo cargar": {
+      "en": "Couldn't Load",
+      "de": "Konnte nicht geladen werden",
+      "nl": "Kan niet laden"
+    },
+    "No se pudo conectar con el servidor": {
+      "en": "Couldn't connect to the server",
+      "de": "Keine Verbindung zum Server",
+      "nl": "Kan geen verbinding maken met de server"
+    },
+    "Novedades": {
+      "en": "New",
+      "de": "Neu",
+      "nl": "Nieuw"
+    },
+    "Nuevo episodio de %@": {
+      "en": "New episode of %@",
+      "de": "Neue Folge von %@",
+      "nl": "Nieuwe aflevering van %@"
+    },
+    "Nuevos episodios": {
+      "en": "New Episodes",
+      "de": "Neue Folgen",
+      "nl": "Nieuwe afleveringen"
+    },
+    "Ocupa %@": {
+      "en": "Uses %@",
+      "de": "Belegt %@",
+      "nl": "Gebruikt %@"
+    },
+    "Ordenar por": {
+      "en": "Sort By",
+      "de": "Sortieren nach",
+      "nl": "Sorteer op"
+    },
+    "Original (sin pérdida)": {
+      "en": "Original (lossless)",
+      "de": "Original (verlustfrei)",
+      "nl": "Origineel (lossless)"
+    },
+    "Oscuro": {
+      "en": "Dark",
+      "de": "Dunkel",
+      "nl": "Donker"
+    },
+    "Otro color…": {
+      "en": "Other Color…",
+      "de": "Andere Farbe …",
+      "nl": "Andere kleur…"
+    },
+    "Otros": {
+      "en": "Other",
+      "de": "Andere",
+      "nl": "Overig"
+    },
+    "Pausa": {
+      "en": "Pause",
+      "de": "Pause",
+      "nl": "Pauze"
+    },
+    "Pendiente de importar": {
+      "en": "Import pending",
+      "de": "Import ausstehend",
+      "nl": "Wacht op import"
+    },
+    "Pendientes de descargar": {
+      "en": "Wanted",
+      "de": "Gesucht",
+      "nl": "Gezocht"
+    },
+    "Perfil de calidad": {
+      "en": "Quality Profile",
+      "de": "Qualitätsprofil",
+      "nl": "Kwaliteitsprofiel"
+    },
+    "Perfil de metadatos": {
+      "en": "Metadata Profile",
+      "de": "Metadatenprofil",
+      "nl": "Metadataprofiel"
+    },
+    "Playlist": {
+      "en": "Playlist",
+      "de": "Playlist",
+      "nl": "Afspeellijst"
+    },
+    "Playlists": {
+      "en": "Playlists",
+      "de": "Playlists",
+      "nl": "Afspeellijsten"
+    },
+    "Podcast": {
+      "en": "Podcast",
+      "de": "Podcast",
+      "nl": "Podcast"
+    },
+    "Podcasts": {
+      "en": "Podcasts",
+      "de": "Podcasts",
+      "nl": "Podcasts"
+    },
+    "Primer álbum": {
+      "en": "First album",
+      "de": "Erstes Album",
+      "nl": "Eerste album"
+    },
+    "Protocolo": {
+      "en": "Protocol",
+      "de": "Protokoll",
+      "nl": "Protocol"
+    },
+    "Quitar": {
+      "en": "Remove",
+      "de": "Entfernen",
+      "nl": "Verwijder"
+    },
+    "Quitar de la cola": {
+      "en": "Remove from Queue",
+      "de": "Aus Warteschlange entfernen",
+      "nl": "Uit wachtrij verwijderen"
+    },
+    "Quitar descarga": {
+      "en": "Remove Download",
+      "de": "Download entfernen",
+      "nl": "Download verwijderen"
+    },
+    "Quitar y añadir a lista negra": {
+      "en": "Remove and Blocklist",
+      "de": "Entfernen und sperren",
+      "nl": "Verwijderen en blokkeren"
+    },
+    "Quitar y borrar del cliente": {
+      "en": "Remove and Delete from Client",
+      "de": "Entfernen und aus Client löschen",
+      "nl": "Verwijderen en uit client wissen"
+    },
+    "Radio": {
+      "en": "Radio",
+      "de": "Radio",
+      "nl": "Radio"
+    },
+    "Rechazos:": {
+      "en": "Rejections:",
+      "de": "Ablehnungen:",
+      "nl": "Afwijzingen:"
+    },
+    "Recientes": {
+      "en": "Recent",
+      "de": "Zuletzt",
+      "nl": "Recent"
+    },
+    "Recomendado": {
+      "en": "Recommended",
+      "de": "Empfohlen",
+      "nl": "Aanbevolen"
+    },
+    "Reintentar": {
+      "en": "Try Again",
+      "de": "Erneut versuchen",
+      "nl": "Probeer opnieuw"
+    },
+    "Renombrado": {
+      "en": "Renamed",
+      "de": "Umbenannt",
+      "nl": "Hernoemd"
+    },
+    "Reproducción": {
+      "en": "Playback",
+      "de": "Wiedergabe",
+      "nl": "Afspelen"
+    },
+    "Reproducido": {
+      "en": "Played",
+      "de": "Gespielt",
+      "nl": "Afgespeeld"
+    },
+    "Reproduciendo": {
+      "en": "Playing",
+      "de": "Wird wiedergegeben",
+      "nl": "Speelt af"
+    },
+    "Reproducir": {
+      "en": "Play",
+      "de": "Wiedergeben",
+      "nl": "Speel af"
+    },
+    "Reproducir a continuación": {
+      "en": "Play Next",
+      "de": "Als Nächstes spielen",
+      "nl": "Speel hierna"
+    },
+    "Reproducir después": {
+      "en": "Play Later",
+      "de": "Später spielen",
+      "nl": "Speel later"
+    },
+    "Respuesta inesperada del servidor (%@)": {
+      "en": "Unexpected server response (%@)",
+      "de": "Unerwartete Serverantwort (%@)",
+      "nl": "Onverwacht antwoord van de server (%@)"
+    },
+    "Retrasado": {
+      "en": "Delayed",
+      "de": "Verzögert",
+      "nl": "Vertraagd"
+    },
+    "Retroceder 15 segundos": {
+      "en": "Skip back 15 seconds",
+      "de": "15 Sekunden zurückspulen",
+      "nl": "15 seconden terugspoelen"
+    },
+    "Rojo": {
+      "en": "Red",
+      "de": "Rot",
+      "nl": "Rood"
+    },
+    "Rosa": {
+      "en": "Pink",
+      "de": "Pink",
+      "nl": "Roze"
+    },
+    "Salida del sistema": {
+      "en": "System output",
+      "de": "Systemausgabe",
+      "nl": "Systeemuitvoer"
+    },
+    "Seeders": {
+      "en": "Seeders",
+      "de": "Seeder",
+      "nl": "Seeders"
+    },
+    "Seeders mínimos": {
+      "en": "Minimum Seeders",
+      "de": "Mindestanzahl Seeder",
+      "nl": "Minimaal aantal seeders"
+    },
+    "Seguir sonando al cerrar la ventana": {
+      "en": "Keep playing when the window closes",
+      "de": "Beim Schließen des Fensters weiterspielen",
+      "nl": "Blijf afspelen als het venster sluit"
+    },
+    "Sencillos": {
+      "en": "Singles",
+      "de": "Singles",
+      "nl": "Singles"
+    },
+    "Sencillos y EP": {
+      "en": "Singles & EPs",
+      "de": "Singles und EPs",
+      "nl": "Singles en ep's"
+    },
+    "Servidores": {
+      "en": "Servers",
+      "de": "Server",
+      "nl": "Servers"
+    },
+    "Siguiente": {
+      "en": "Next",
+      "de": "Weiter",
+      "nl": "Volgende"
+    },
+    "Sin configurar": {
+      "en": "Not set up",
+      "de": "Nicht eingerichtet",
+      "nl": "Niet ingesteld"
+    },
+    "Sin emisoras": {
+      "en": "No Stations",
+      "de": "Keine Sender",
+      "nl": "Geen zenders"
+    },
+    "Sin letra": {
+      "en": "No Lyrics",
+      "de": "Kein Liedtext",
+      "nl": "Geen songtekst"
+    },
+    "Sin resultados": {
+      "en": "No Results",
+      "de": "Keine Ergebnisse",
+      "nl": "Geen resultaten"
+    },
+    "Sistema": {
+      "en": "System",
+      "de": "System",
+      "nl": "Systeem"
+    },
+    "Tamaño": {
+      "en": "Size",
+      "de": "Größe",
+      "nl": "Grootte"
+    },
+    "Tema": {
+      "en": "Theme",
+      "de": "Design",
+      "nl": "Thema"
+    },
+    "Tema de Omarchy": {
+      "en": "Omarchy theme",
+      "de": "Omarchy-Design",
+      "nl": "Omarchy-thema"
+    },
+    "Terracota": {
+      "en": "Terracotta",
+      "de": "Terrakotta",
+      "nl": "Terracotta"
+    },
+    "Todo": {
+      "en": "All",
+      "de": "Alle",
+      "nl": "Alles"
+    },
+    "Todos": {
+      "en": "All",
+      "de": "Alle",
+      "nl": "Alle"
+    },
+    "Todos los álbumes": {
+      "en": "All albums",
+      "de": "Alle Alben",
+      "nl": "Alle albums"
+    },
+    "Torrent": {
+      "en": "Torrent",
+      "de": "Torrent",
+      "nl": "Torrent"
+    },
+    "Turquesa": {
+      "en": "Turquoise",
+      "de": "Türkis",
+      "nl": "Turquoise"
+    },
+    "Tus playlists": {
+      "en": "Your Playlists",
+      "de": "Deine Playlists",
+      "nl": "Je afspeellijsten"
+    },
+    "Tus podcasts": {
+      "en": "Your Podcasts",
+      "de": "Deine Podcasts",
+      "nl": "Je podcasts"
+    },
+    "URL": {
+      "en": "URL",
+      "de": "URL",
+      "nl": "URL"
+    },
+    "URL no válida": {
+      "en": "Invalid URL",
+      "de": "Ungültige URL",
+      "nl": "Ongeldige URL"
+    },
+    "Usenet": {
+      "en": "Usenet",
+      "de": "Usenet",
+      "nl": "Usenet"
+    },
+    "Usuario": {
+      "en": "Username",
+      "de": "Benutzername",
+      "nl": "Gebruikersnaam"
+    },
+    "Velocidad": {
+      "en": "Speed",
+      "de": "Geschwindigkeit",
+      "nl": "Snelheid"
+    },
+    "Verde": {
+      "en": "Green",
+      "de": "Grün",
+      "nl": "Groen"
+    },
+    "Versión": {
+      "en": "Version",
+      "de": "Version",
+      "nl": "Versie"
+    },
+    "Volumen y salida de audio": {
+      "en": "Volume and audio output",
+      "de": "Lautstärke und Audioausgabe",
+      "nl": "Volume en audio-uitvoer"
+    },
+    "Ya no me encanta": {
+      "en": "Remove from Loved",
+      "de": "Kein Lieblingstitel mehr",
+      "nl": "Geen favoriet meer"
+    },
+    "hace %lld d": {
+      "en": "%lld d ago",
+      "de": "vor %lld T.",
+      "nl": "%lld d geleden"
+    },
+    "hace %lld h": {
+      "en": "%lld h ago",
+      "de": "vor %lld Std.",
+      "nl": "%lld u geleden"
+    },
+    "hace %lld min": {
+      "en": "%lld min ago",
+      "de": "vor %lld Min.",
+      "nl": "%lld min geleden"
+    },
+    "https://servidor:puerto": {
+      "en": "https://server:port",
+      "de": "https://server:port",
+      "nl": "https://server:poort"
+    },
+    "quedan %@": {
+      "en": "%@ left",
+      "de": "noch %@",
+      "nl": "nog %@"
+    },
+    "tu podcast": {
+      "en": "your podcast",
+      "de": "deinem Podcast",
+      "nl": "je podcast"
+    },
+    "· CF %lld": {
+      "en": "· CF %lld",
+      "de": "· CF %lld",
+      "nl": "· CF %lld"
+    },
+    "¿Descargar esta versión?": {
+      "en": "Download this release?",
+      "de": "Diese Veröffentlichung laden?",
+      "nl": "Deze uitgave downloaden?"
+    },
+    "Álbum": {
+      "en": "Album",
+      "de": "Album",
+      "nl": "Album"
+    },
+    "Álbum · %@": {
+      "en": "Album · %@",
+      "de": "Album · %@",
+      "nl": "Album · %@"
+    },
+    "Álbumes": {
+      "en": "Albums",
+      "de": "Alben",
+      "nl": "Albums"
+    },
+    "Álbumes existentes": {
+      "en": "Existing albums",
+      "de": "Vorhandene Alben",
+      "nl": "Bestaande albums"
+    },
+    "Álbumes futuros": {
+      "en": "Future albums",
+      "de": "Zukünftige Alben",
+      "nl": "Toekomstige albums"
+    },
+    "Álbumes que faltan": {
+      "en": "Missing albums",
+      "de": "Fehlende Alben",
+      "nl": "Ontbrekende albums"
+    },
+    "Álbumes, sencillos y EP": {
+      "en": "Albums, Singles & EPs",
+      "de": "Alben, Singles und EPs",
+      "nl": "Albums, singles en ep's"
+    },
+    "Índigo": {
+      "en": "Indigo",
+      "de": "Indigo",
+      "nl": "Indigo"
+    },
+    "Último episodio": {
+      "en": "Latest Episode",
+      "de": "Neueste Folge",
+      "nl": "Nieuwste aflevering"
+    },
+    "Último álbum": {
+      "en": "Latest album",
+      "de": "Neuestes Album",
+      "nl": "Nieuwste album"
+    },
+    "≥ %lld": {
+      "en": "≥ %lld",
+      "de": "≥ %lld",
+      "nl": "≥ %lld"
+    }
+  },
+  "plurals": {
+    "%lld canciones": {
+      "es": [
+        "%lld canción",
+        "%lld canciones"
+      ],
+      "en": [
+        "%lld song",
+        "%lld songs"
+      ],
+      "de": [
+        "%lld Titel",
+        "%lld Titel"
+      ],
+      "nl": [
+        "%lld nummer",
+        "%lld nummers"
+      ]
+    },
+    "%lld canciones, %@": {
+      "es": [
+        "%lld canción, %@",
+        "%lld canciones, %@"
+      ],
+      "en": [
+        "%lld song, %@",
+        "%lld songs, %@"
+      ],
+      "de": [
+        "%lld Titel, %@",
+        "%lld Titel, %@"
+      ],
+      "nl": [
+        "%lld nummer, %@",
+        "%lld nummers, %@"
+      ]
+    },
+    "%lld pistas": {
+      "es": [
+        "%lld pista",
+        "%lld pistas"
+      ],
+      "en": [
+        "%lld track",
+        "%lld tracks"
+      ],
+      "de": [
+        "%lld Track",
+        "%lld Tracks"
+      ],
+      "nl": [
+        "%lld track",
+        "%lld tracks"
+      ]
+    },
+    "%lld álbumes": {
+      "es": [
+        "%lld álbum",
+        "%lld álbumes"
+      ],
+      "en": [
+        "%lld album",
+        "%lld albums"
+      ],
+      "de": [
+        "%lld Album",
+        "%lld Alben"
+      ],
+      "nl": [
+        "%lld album",
+        "%lld albums"
+      ]
+    },
+    "· %lld días": {
+      "es": [
+        "· %lld día",
+        "· %lld días"
+      ],
+      "en": [
+        "· %lld day",
+        "· %lld days"
+      ],
+      "de": [
+        "· %lld Tag",
+        "· %lld Tage"
+      ],
+      "nl": [
+        "· %lld dag",
+        "· %lld dagen"
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+[package]
+name = "dromedary"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Native Linux client for Navidrome, with Lidarr and Audiobookshelf integration"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/luisrioja/dromedary-linux"
+publish = false
+
+[dependencies]
+adw = { package = "libadwaita", version = "0.9", features = ["v1_5"] }
+async-channel = "2.5"
+fast_image_resize = "6"
+futures-util = { version = "0.3", default-features = false, features = ["std", "async-await"] }
+gio = { version = "0.22", features = ["v2_80"] }
+gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+libc = "0.2"
+libsecret = "0.9"
+md-5 = "0.11"
+reqwest = { version = "0.13", features = ["gzip", "brotli", "stream"] }
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+time = { version = "0.3", features = ["parsing"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time"] }
+toml = "0.9"
+
+[build-dependencies]
+glib-build-tools = "0.22"
+pkg-config = "0.3"
+serde_json = { version = "1", features = ["raw_value"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+# Image decoding and TLS are unusably slow without optimizations, even in development.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

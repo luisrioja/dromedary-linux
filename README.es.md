@@ -1,0 +1,145 @@
+# Dromedary para Linux
+
+[English](README.md)
+
+Reproductor de música nativo para tu servidor [Navidrome](https://www.navidrome.org), con
+[Lidarr](https://lidarr.audio) para añadir música nueva y [Audiobookshelf](https://www.audiobookshelf.org) para los
+podcasts. Suena sin cortes entre canciones, con letra sincronizada, descargas y radio por internet.
+
+Está hecho en Rust con GTK 4, libadwaita y libmpv. Está pensado para [Omarchy](https://omarchy.org), pero funciona
+en cualquier Linux con GTK 4.14 y libadwaita 1.5 o posteriores. En español, inglés, alemán y neerlandés.
+
+![Inicio](docs/home.png)
+
+| Letra sincronizada | Biblioteca | Lidarr |
+| --- | --- | --- |
+| ![Reproductor con la letra](docs/player.png) | ![Biblioteca](docs/library.png) | ![Novedades](docs/new.png) |
+
+## Instalar
+
+En Arch y Omarchy, desde [AUR](https://aur.archlinux.org/packages/dromedary):
+
+```bash
+yay -S dromedary
+```
+
+O el último commit de tu copia del repositorio, también como paquete:
+
+```bash
+cd packaging/git && makepkg -si
+```
+
+En cualquier otra distribución, solo para tu usuario y sin root (`--uninstall` la quita):
+
+```bash
+./install.sh
+```
+
+Hacen falta Rust 1.92 o posterior y las cabeceras de GTK 4, libadwaita, libmpv y libsecret; si falta algo, el
+script dice qué paquete instalar.
+
+## Omarchy y Hyprland
+
+- **Tema**: la app toma los colores del tema de Omarchy y cambia con él al momento. En Ajustes → Tema se puede
+  elegir el del sistema, claro u oscuro, con tu color de acento.
+- **Teclas multimedia**: funcionan sin configurar nada, por MPRIS. También los controles de la barra.
+- **Atajo**: `SUPER + SHIFT + M` abre Spotify de serie. Para que abra Dromedary, en `~/.config/hypr/bindings.lua`:
+
+  ```lua
+  hl.unbind("SUPER + SHIFT + M")
+  o.bind("SUPER + SHIFT + M", "Music", "omarchy-launch-or-focus com.luisrioja.Dromedary dromedary")
+  ```
+
+  Con la configuración clásica de Hyprland (`.conf`):
+
+  ```
+  bindd = SUPER SHIFT, M, Music, exec, dromedary
+  ```
+
+## Terminal
+
+Todo se controla también con el comando `dromedary`, útil para atajos y barras. Si la app no está abierta, los
+comandos que reproducen la arrancan sin ventana.
+
+| Comando | Qué hace |
+| --- | --- |
+| `dromedary` | Abre la ventana |
+| `dromedary toggle` · `play` · `pause` | Reproduce o pausa; sin nada cargado, sigue donde lo dejaste |
+| `dromedary next` · `previous` · `skip ±30` | Canción siguiente o anterior, o saltar segundos |
+| `dromedary volume 60` · `volume +5` | Volumen de la app |
+| `dromedary shuffle` · `repeat` · `favorite` | Aleatorio, repetir, me encanta |
+| `dromedary playlist "Desierto" --shuffle` | Reproduce una playlist |
+| `dromedary shuffle-library` | 100 canciones al azar |
+| `dromedary station "Radio 3"` | Pone una emisora |
+| `dromedary open search` | Abre una pantalla: `nowplaying`, `home`, `new`, `downloads`, `radio`, `podcasts`, `library`, `search` |
+| `dromedary status` | Lo que suena, en JSON |
+
+## Teclado
+
+| Tecla | Acción |
+| --- | --- |
+| `Espacio` | Reproducir o pausar |
+| `Ctrl` + `←` / `→` | Anterior / siguiente |
+| `Ctrl` + `Alt` + `←` / `→` | −15 s / +30 s |
+| `Ctrl` + `↑` / `↓` | Volumen |
+| `Ctrl` + `S` / `R` | Aleatorio / repetir |
+| `Ctrl` + `P` | Abrir o cerrar el reproductor |
+| `Ctrl` + `1`…`5` | Inicio, Novedades, Radio, Biblioteca, Buscar |
+| `Ctrl` + `F` | Buscar |
+| `Ctrl` + `B` | Barra lateral |
+| `Ctrl` + `,` | Ajustes |
+| `F5` | Actualizar |
+| `Ctrl` + `W` | Cerrar la ventana; la música sigue |
+| `Ctrl` + `Q` | Salir |
+
+## Avisos de podcasts
+
+Con la app abierta, avisa de los episodios nuevos de los programas que tengan la campana puesta. Para que avise
+también con la app cerrada:
+
+```bash
+systemctl --user enable --now dromedary-podcasts.timer
+```
+
+## Dónde guarda las cosas
+
+- Ajustes: `~/.config/dromedary/config.toml`
+- Contraseñas: en el llavero del sistema (gnome-keyring, KWallet o KeePassXC). Si no hay ninguno, en
+  `~/.local/share/dromedary/secrets.toml`, que solo puede leer tu usuario.
+- Canciones descargadas: `~/.local/share/dromedary/downloads`
+- Carátulas: `~/.cache/dromedary`, con límite de tamaño
+
+## Desarrollo
+
+```bash
+cargo run
+```
+
+```bash
+cargo test
+```
+
+- `src/api/`: clientes de Navidrome, Lidarr y Audiobookshelf.
+- `src/player/`: libmpv, cola, letras y MPRIS.
+- `src/app/`: estado, favoritos, descargas, sesión, tema y comandos.
+- `src/ui/`: ventana y pantallas. Las listas y cuadrículas solo crean las filas que se ven.
+- `i18n/strings.json`: los textos. La clave es el texto en español, y los tests avisan si falta alguna traducción.
+- `dev/make_library.py` genera una biblioteca de prueba para un Navidrome local, y `dev/mock_servers.py` imita a
+  Lidarr y Audiobookshelf.
+
+`dromedary --demo` abre la app con el servidor público de demostración de Navidrome, sin tocar tus ajustes.
+
+### Publicar una versión
+
+1. Cambia `version` en `Cargo.toml` y añade la versión a `data/com.luisrioja.Dromedary.metainfo.xml`.
+2. Sube una etiqueta con el mismo número, por ejemplo `v1.1.0`.
+
+GitHub pasa los tests, compila el paquete como lo haría cualquiera desde AUR, crea la versión y publica el paquete.
+Para lo último necesita el secreto `AUR_SSH_KEY`, con la clave privada de una pareja creada solo para esto; la pública
+va en la cuenta de AUR.
+
+## Licencia
+
+[GPL-3.0 o posterior](LICENSE). Los iconos son de [Lucide](https://lucide.dev), con
+[licencia ISC](data/icons/LICENSE.lucide). Los archivos de `packaging/aur` tienen licencia
+[0BSD](packaging/aur/LICENSE), como pide Arch.

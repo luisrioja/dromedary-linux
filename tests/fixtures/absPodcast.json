@@ -1,0 +1,4 @@
+{"id":"li-1","libraryId":"lib-1","mediaType":"podcast","addedAt":1700000000000,"updatedAt":1760000000000,
+"media":{"metadata":{"title":"Podcast de prueba","author":"Autor","description":"<p>Hola</p>","feedUrl":"https://example.com/feed"},"coverPath":"/metadata/items/li-1/cover.jpg",
+"episodes":[{"id":"ep-1","libraryItemId":"li-1","title":"Episodio 1","publishedAt":1750000000000,"audioFile":{"ino":"123","duration":1200.5}},
+{"id":"ep-2","libraryItemId":"li-1","title":"Episodio 2","publishedAt":1760000000000,"audioFile":{"ino":"124","duration":1800}}]}}

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.luisrioja.Dromedary</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Dromedary</name>
+  <summary>Listen to your Navidrome library, radio and podcasts</summary>
+  <summary xml:lang="es">Escucha tu biblioteca de Navidrome, la radio y tus podcasts</summary>
+  <summary xml:lang="de">Höre deine Navidrome-Mediathek, Radio und Podcasts</summary>
+  <summary xml:lang="nl">Luister naar je Navidrome-bibliotheek, radio en podcasts</summary>
+  <description>
+    <p>Dromedary plays the music on your own Navidrome server, without gaps, with synced lyrics, downloads and internet radio.</p>
+    <p xml:lang="es">Dromedary reproduce la música de tu servidor Navidrome sin cortes, con letra sincronizada, descargas y radio por internet.</p>
+    <p xml:lang="de">Dromedary spielt die Musik deines Navidrome-Servers lückenlos ab, mit synchronisierten Songtexten, Downloads und Internetradio.</p>
+    <p xml:lang="nl">Dromedary speelt de muziek van je Navidrome-server zonder pauzes af, met gesynchroniseerde songteksten, downloads en internetradio.</p>
+    <p>With Lidarr it finds and adds new music, and with Audiobookshelf it plays your podcasts.</p>
+    <p xml:lang="es">Con Lidarr busca y añade música nueva, y con Audiobookshelf reproduce tus podcasts.</p>
+    <p xml:lang="de">Mit Lidarr findest du neue Musik und fügst sie hinzu, mit Audiobookshelf hörst du deine Podcasts.</p>
+    <p xml:lang="nl">Met Lidarr vind en voeg je nieuwe muziek toe, en met Audiobookshelf luister je naar je podcasts.</p>
+  </description>
+  <launchable type="desktop-id">com.luisrioja.Dromedary.desktop</launchable>
+  <url type="homepage">https://github.com/luisrioja/dromedary-linux</url>
+  <url type="bugtracker">https://github.com/luisrioja/dromedary-linux/issues</url>
+  <developer id="com.luisrioja"><name>Luis Rioja</name></developer>
+  <provides><binary>dromedary</binary></provides>
+  <branding>
+    <color type="primary" scheme_preference="light">#e8a47f</color>
+    <color type="primary" scheme_preference="dark">#8a3a12</color>
+  </branding>
+  <supports><control>keyboard</control><control>pointing</control><control>touch</control></supports>
+  <requires><display_length compare="ge">360</display_length></requires>
+  <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/home.png</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/player.png</image></screenshot>
+    <screenshot><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/library.png</image></screenshot>
+  </screenshots>
+  <releases><release version="1.0.0" date="2026-12-24"/></releases>
+</component>
