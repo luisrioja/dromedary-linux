@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: The tag must match Cargo.toml
         run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
-      - run: cargo test --locked
+      # Optimizing every dependency, as on a developer's machine, would take longer than it saves here.
+      - run: cargo test --locked --config 'profile.dev.package."*".opt-level=0'
       - name: Build the package exactly as an AUR user would
         run: packaging/aur/prepare.sh "${GITHUB_REF_NAME#v}" aur --build
       - uses: actions/upload-artifact@v4

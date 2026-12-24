@@ -19,7 +19,22 @@ jobs:
     steps:
       - run: pacman -Syu --noconfirm --needed git rust gtk4 libadwaita mpv libsecret desktop-file-utils appstream
       - uses: actions/checkout@v5
-      - run: cargo test --locked
+      # Optimizing every dependency, as on a developer's machine, would take longer than it saves here.
+      - run: cargo test --locked --config 'profile.dev.package."*".opt-level=0'
       - run: cargo clippy --locked --all-targets
       - run: desktop-file-validate data/*.desktop
       - run: appstreamcli validate --no-net data/*.metainfo.xml
+
+  package:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm --needed git rust gtk4 libadwaita mpv libsecret
+      - uses: actions/checkout@v5
+      - name: Build this commit as if it were the AUR package
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          git -c safe.directory='*' archive --format=tar.gz --prefix="dromedary-linux-$version/" -o /tmp/source.tar.gz HEAD
+          chmod 644 /tmp/source.tar.gz
+          DROMEDARY_SOURCE=file:///tmp/source.tar.gz packaging/aur/prepare.sh "$version" /tmp/aur --build
+          cat /tmp/aur/.SRCINFO
