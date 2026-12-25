@@ -103,15 +103,20 @@ pub fn server_form(service: Service, on_done: impl Fn() + 'static) -> adw::Navig
     });
     save.connect_clicked(glib::clone!(#[weak] url, #[weak] username, #[weak] secret, #[weak] remove, #[strong] on_done, move |save| {
         let server = Server { url: url.text().trim().into(), username: username.text().trim().into() };
-        let password = secret.text().to_string();
+        let candidates = pasted(&secret.text());
         save.set_sensitive(false);
         show(None, tr("Conectando…"));
         spawn(glib::clone!(#[weak] save, #[weak] remove, #[strong] show, #[strong] on_done, async move {
-            let tested = App::test(service, server.clone(), password.clone()).await.map_err(|error| error.to_string());
-            let saved = match tested {
-                Ok(()) => secrets::set(service, Some(&password)).await,
-                Err(error) => Err(error),
-            };
+            let mut saved = Err(String::new());
+            for password in candidates {
+                saved = match App::test(service, server.clone(), password.clone()).await {
+                    Ok(()) => secrets::set(service, Some(&password)).await,
+                    Err(error) => Err(error.to_string()),
+                };
+                if saved.is_ok() {
+                    break;
+                }
+            }
             save.set_sensitive(true);
             match saved {
                 Ok(()) => {
@@ -146,6 +151,14 @@ pub fn server_form(service: Service, on_done: impl Fn() + 'static) -> adw::Navig
     let toolbar = adw::ToolbarView::builder().content(&gtk::ScrolledWindow::builder().child(&content).hscrollbar_policy(gtk::PolicyType::Never).build()).build();
     toolbar.add_top_bar(&adw::HeaderBar::new());
     adw::NavigationPage::builder().title(service.name()).child(&toolbar).build()
+}
+
+/// What a password may be: copying one often brings along a line break, which the dots hide, or a space,
+/// which could be part of it.
+fn pasted(text: &str) -> Vec<String> {
+    let text: String = text.chars().filter(|character| !character.is_control()).collect();
+    let trimmed = text.trim().to_owned();
+    if trimmed == text { vec![text] } else { vec![text, trimmed] }
 }
 
 /// First launch: ask for the Navidrome server.
@@ -292,4 +305,18 @@ fn general() -> adw::PreferencesGroup {
     });
     group.add(&source);
     group
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_pasted_password_loses_what_came_along_with_it() {
+        assert_eq!(pasted("s3cret"), ["s3cret"]);
+        assert_eq!(pasted("s3cret\n"), ["s3cret"]);
+        assert_eq!(pasted("s3cret\r\n"), ["s3cret"]);
+        // The space may be part of it, so try with it first.
+        assert_eq!(pasted(" two words "), [" two words ", "two words"]);
+    }
 }
