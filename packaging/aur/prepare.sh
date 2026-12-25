@@ -1,5 +1,6 @@
 #!/bin/sh
 # Writes what goes to the AUR for a published version: prepare.sh VERSION FOLDER [--build]
+# With --build it also leaves the finished package there, ready for `pacman -U`.
 # makepkg refuses to run as root, so as root (in CI) it runs as "nobody".
 set -eu
 version=$1 folder=$2
@@ -28,6 +29,7 @@ run() {
 run makepkg --printsrcinfo > "$folder/.SRCINFO"
 if [ "${3:-}" = --build ]; then
     run makepkg ${MAKEPKG_FLAGS:-}
+    cp "$work"/*.pkg.tar.* "$folder/"
 fi
 cp "$work/PKGBUILD" "$work/LICENSE" "$folder/"
 echo "Ready in $folder: $(grep -c . "$folder/.SRCINFO") lines of .SRCINFO, sha256 $sum"

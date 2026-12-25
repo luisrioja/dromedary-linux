@@ -31,10 +31,20 @@ jobs:
     steps:
       - run: pacman -Syu --noconfirm --needed git rust gtk4 libadwaita mpv libsecret
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
       - name: Build this commit as if it were the AUR package
         run: |
-          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          # pacman sorts 1.0.0rc7 before 1.0.0, so the published version replaces any test build.
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)rc$(git -c safe.directory='*' rev-list --count HEAD)
           git -c safe.directory='*' archive --format=tar.gz --prefix="dromedary-linux-$version/" -o /tmp/source.tar.gz HEAD
           chmod 644 /tmp/source.tar.gz
           DROMEDARY_SOURCE=file:///tmp/source.tar.gz packaging/aur/prepare.sh "$version" /tmp/aur --build
           cat /tmp/aur/.SRCINFO
+      # To try this commit: gh run download --name package, and then pacman -U.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: /tmp/aur/*.pkg.tar.*
+          if-no-files-found: error
+          retention-days: 30
