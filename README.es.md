@@ -55,8 +55,15 @@ EOF
 cp ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo{.sample,} && bash ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo
 ```
 
+Omarchy no deja usar `pacman -Syu`, así que actualiza con su propio comando y después instala la app. A partir de ahí,
+`omarchy update` también la actualiza:
+
 ```bash
-sudo pacman -Syu dromedary
+omarchy update
+```
+
+```bash
+sudo pacman -S dromedary
 ```
 
 ### Desde el código, como paquete de Arch
