@@ -1,4 +1,5 @@
-# Pushing a tag like v1.2.0 tests it, makes the GitHub release and publishes the package to the AUR.
+# Pushing a tag like v1.2.0 tests it and makes the GitHub release, which is also a pacman repository:
+# its address is always that of the latest release. If there's a key for the AUR, it publishes there too.
 name: Release
 
 on:
@@ -24,6 +25,8 @@ jobs:
       - run: cargo test --locked --config 'profile.dev.package."*".opt-level=0'
       - name: Build the package exactly as an AUR user would
         run: packaging/aur/prepare.sh "${GITHUB_REF_NAME#v}" aur --build
+      - name: Make the pacman repository
+        run: packaging/repository.sh aur
       - uses: actions/upload-artifact@v4
         with:
           name: aur
@@ -36,7 +39,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+      - uses: actions/download-artifact@v4
+        with:
+          name: aur
+          path: aur/
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes aur/*.pkg.tar.zst aur/dromedary.db aur/dromedary.files
         env:
           GH_TOKEN: ${{ github.token }}
 

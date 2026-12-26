@@ -17,19 +17,51 @@ Linux with GTK 4.14 and libadwaita 1.5 or later. In English, Spanish, German and
 
 ## Install
 
-On Arch and Omarchy, from the [AUR](https://aur.archlinux.org/packages/dromedary):
+### Arch
+
+Add this repository to `/etc/pacman.conf` once:
 
 ```bash
-yay -S dromedary
+sudo tee -a /etc/pacman.conf <<'EOF'
+
+[dromedary]
+SigLevel = Optional TrustAll
+Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
+EOF
 ```
 
-Or the last commit of your checkout, also as a package:
+Then install it. From now on it updates with the rest of the system:
 
 ```bash
-cd packaging/git && makepkg -si
+sudo pacman -Syu dromedary
 ```
 
-On any other distribution, for your user only and without root (`--uninstall` removes it):
+The packages are built by GitHub from each version's code. They aren't signed: pacman trusts them because they come
+from this page over HTTPS.
+
+### Omarchy
+
+Omarchy writes `/etc/pacman.conf` again when you change its channel, so use the hook it has for this:
+
+```bash
+sudo tee -a /etc/pacman.d/custom-repos.conf <<'EOF'
+[dromedary]
+SigLevel = Optional TrustAll
+Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
+EOF
+```
+
+```bash
+cp ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo{.sample,} && bash ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo
+```
+
+```bash
+sudo pacman -Syu dromedary
+```
+
+### Any other distribution
+
+For your user only and without root (`--uninstall` removes it):
 
 ```bash
 ./install.sh
@@ -37,6 +69,12 @@ On any other distribution, for your user only and without root (`--uninstall` re
 
 It needs Rust 1.92 or later and the headers of GTK 4, libadwaita, libmpv and libsecret. If something is missing, the
 script says which packages to install.
+
+### From the code, as an Arch package
+
+```bash
+cd packaging/git && makepkg -si
+```
 
 `dromedary --demo` opens the app with Navidrome's public demo server, without touching your settings.
 
@@ -137,9 +175,10 @@ cargo test
 1. Change `version` in `Cargo.toml` and add the version to `data/com.luisrioja.Dromedary.metainfo.xml`.
 2. Push a tag with the same number, such as `v1.1.0`.
 
-GitHub runs the tests, builds the package as anyone would from the AUR, makes the release and publishes the package.
-For the last step it needs the `AUR_SSH_KEY` secret, with the private half of a key pair made only for this; the
-public half goes in the AUR account.
+GitHub runs the tests, builds the package in a clean Arch and makes the release, which is also the pacman repository.
+
+With the `AUR_SSH_KEY` secret it publishes to the AUR too. It holds the private half of a key pair made only for this;
+the public half goes in the AUR account.
 
 ## License
 

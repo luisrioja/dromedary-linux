@@ -17,19 +17,57 @@ en cualquier Linux con GTK 4.14 y libadwaita 1.5 o posteriores. En español, ing
 
 ## Instalar
 
-En Arch y Omarchy, desde [AUR](https://aur.archlinux.org/packages/dromedary):
+### Arch
+
+Añade este repositorio a `/etc/pacman.conf` una sola vez:
 
 ```bash
-yay -S dromedary
+sudo tee -a /etc/pacman.conf <<'EOF'
+
+[dromedary]
+SigLevel = Optional TrustAll
+Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
+EOF
 ```
 
-O el último commit de tu copia del repositorio, también como paquete:
+Después, instálala. A partir de ahí se actualiza con el resto del sistema:
+
+```bash
+sudo pacman -Syu dromedary
+```
+
+Los paquetes los compila GitHub con el código de cada versión. No están firmados: pacman se fía de ellos porque vienen
+de esta página por HTTPS.
+
+### Omarchy
+
+Omarchy vuelve a escribir `/etc/pacman.conf` cuando cambias de canal, así que usa el gancho que trae para esto:
+
+```bash
+sudo tee -a /etc/pacman.d/custom-repos.conf <<'EOF'
+[dromedary]
+SigLevel = Optional TrustAll
+Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
+EOF
+```
+
+```bash
+cp ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo{.sample,} && bash ~/.config/omarchy/hooks/pre-refresh-pacman.d/add-custom-repo
+```
+
+```bash
+sudo pacman -Syu dromedary
+```
+
+### Desde el código, como paquete de Arch
 
 ```bash
 cd packaging/git && makepkg -si
 ```
 
-En cualquier otra distribución, solo para tu usuario y sin root (`--uninstall` la quita):
+### Otras distribuciones
+
+Solo para tu usuario y sin root (`--uninstall` la quita):
 
 ```bash
 ./install.sh
@@ -134,9 +172,10 @@ cargo test
 1. Cambia `version` en `Cargo.toml` y añade la versión a `data/com.luisrioja.Dromedary.metainfo.xml`.
 2. Sube una etiqueta con el mismo número, por ejemplo `v1.1.0`.
 
-GitHub pasa los tests, compila el paquete como lo haría cualquiera desde AUR, crea la versión y publica el paquete.
-Para lo último necesita el secreto `AUR_SSH_KEY`, con la clave privada de una pareja creada solo para esto; la pública
-va en la cuenta de AUR.
+GitHub pasa los tests, compila el paquete en un Arch limpio y crea la versión, que es también el repositorio de pacman.
+
+Con el secreto `AUR_SSH_KEY` lo publica además en AUR. Contiene la clave privada de una pareja creada solo para esto;
+la pública va en la cuenta de AUR.
 
 ## Licencia
 
