@@ -178,8 +178,10 @@ cargo test
 
 1. Cambia `version` en `Cargo.toml` y añade la versión a `data/com.luisrioja.Dromedary.metainfo.xml`.
 2. Sube una etiqueta con el mismo número, por ejemplo `v1.1.0`.
+3. Cuando GitHub termine, fírmala con `packaging/sign.sh 1.1.0`. Hasta entonces es un borrador que nadie ve.
 
-GitHub pasa los tests, compila el paquete en un Arch limpio y crea la versión, que es también el repositorio de pacman.
+GitHub pasa los tests, compila el paquete en un Arch limpio y prepara la versión, que es también el repositorio de pacman. La
+clave que la firma está solo en el ordenador de quien mantiene el proyecto.
 
 Con el secreto `AUR_SSH_KEY` lo publica además en AUR. Contiene la clave privada de una pareja creada solo para esto;
 la pública va en la cuenta de AUR.

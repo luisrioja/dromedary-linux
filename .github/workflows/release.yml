@@ -1,5 +1,7 @@
 # Pushing a tag like v1.2.0 tests it and makes the GitHub release, which is also a pacman repository:
-# its address is always that of the latest release. If there's a key for the AUR, it publishes there too.
+# its address is always that of the latest release. The release is a draft, which nobody sees, until
+# packaging/sign.sh signs it on the maintainer's computer: pacman refuses to update from an unsigned one.
+# If there's a key for the AUR, it publishes there too.
 name: Release
 
 on:
@@ -43,7 +45,7 @@ jobs:
         with:
           name: aur
           path: aur/
-      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes aur/*.pkg.tar.zst aur/dromedary.db aur/dromedary.files
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes aur/*.pkg.tar.zst aur/dromedary.db aur/dromedary.files
         env:
           GH_TOKEN: ${{ github.token }}
 

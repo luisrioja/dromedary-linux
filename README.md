@@ -181,8 +181,10 @@ cargo test
 
 1. Change `version` in `Cargo.toml` and add the version to `data/com.luisrioja.Dromedary.metainfo.xml`.
 2. Push a tag with the same number, such as `v1.1.0`.
+3. When GitHub has finished, sign it with `packaging/sign.sh 1.1.0`. Until then it's a draft that nobody sees.
 
-GitHub runs the tests, builds the package in a clean Arch and makes the release, which is also the pacman repository.
+GitHub runs the tests, builds the package in a clean Arch and drafts the release, which is also the pacman repository. The key that signs
+it is only on the maintainer's computer.
 
 With the `AUR_SSH_KEY` secret it publishes to the AUR too. It holds the private half of a key pair made only for this;
 the public half goes in the AUR account.
