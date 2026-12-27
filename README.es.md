@@ -19,34 +19,55 @@ en cualquier Linux con GTK 4.14 y libadwaita 1.5 o posteriores. En español, ing
 
 ### Arch
 
-Añade este repositorio a `/etc/pacman.conf` una sola vez:
+Los paquetes van firmados. Dile a pacman que confíe en su clave, una sola vez:
+
+```bash
+curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packaging/dromedary.asc | sudo pacman-key --add -
+```
+
+```bash
+sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+```
+
+Después, añade el repositorio a `/etc/pacman.conf`:
 
 ```bash
 sudo tee -a /etc/pacman.conf <<'EOF'
 
 [dromedary]
-SigLevel = Optional TrustAll
+SigLevel = Required
 Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
 EOF
 ```
 
-Después, instálala. A partir de ahí se actualiza con el resto del sistema:
+E instala la app. A partir de ahí se actualiza con el resto del sistema:
 
 ```bash
 sudo pacman -Syu dromedary
 ```
 
-Los paquetes los compila GitHub con el código de cada versión. No están firmados: pacman se fía de ellos porque vienen
-de esta página por HTTPS.
+GitHub compila los paquetes con el código de cada versión, y después se firman en el ordenador de quien mantiene el
+proyecto, con una clave que no está en GitHub. Pacman rechaza lo que no esté firmado o lleve otra firma.
 
 ### Omarchy
 
-Omarchy vuelve a escribir `/etc/pacman.conf` cuando cambias de canal, así que usa el gancho que trae para esto:
+Dile a pacman que confíe en la clave de los paquetes, una sola vez:
+
+```bash
+curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packaging/dromedary.asc | sudo pacman-key --add -
+```
+
+```bash
+sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+```
+
+Después, añade el repositorio. Omarchy vuelve a escribir `/etc/pacman.conf` cuando cambias de canal, así que usa el
+gancho que trae para esto:
 
 ```bash
 sudo tee -a /etc/pacman.d/custom-repos.conf <<'EOF'
 [dromedary]
-SigLevel = Optional TrustAll
+SigLevel = Required
 Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
 EOF
 ```
@@ -180,8 +201,8 @@ cargo test
 2. Sube una etiqueta con el mismo número, por ejemplo `v1.1.0`.
 3. Cuando GitHub termine, fírmala con `packaging/sign.sh 1.1.0`. Hasta entonces es un borrador que nadie ve.
 
-GitHub pasa los tests, compila el paquete en un Arch limpio y prepara la versión, que es también el repositorio de pacman. La
-clave que la firma está solo en el ordenador de quien mantiene el proyecto.
+GitHub pasa los tests, compila el paquete en un Arch limpio y prepara la versión, que es también el repositorio de
+pacman. La clave que la firma está solo en el ordenador de quien mantiene el proyecto.
 
 Con el secreto `AUR_SSH_KEY` lo publica además en AUR. Contiene la clave privada de una pareja creada solo para esto;
 la pública va en la cuenta de AUR.

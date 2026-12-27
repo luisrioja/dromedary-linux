@@ -19,34 +19,55 @@ Linux with GTK 4.14 and libadwaita 1.5 or later. In English, Spanish, German and
 
 ### Arch
 
-Add this repository to `/etc/pacman.conf` once:
+The packages are signed. Tell pacman to trust their key, once:
+
+```bash
+curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packaging/dromedary.asc | sudo pacman-key --add -
+```
+
+```bash
+sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+```
+
+Then add the repository to `/etc/pacman.conf`:
 
 ```bash
 sudo tee -a /etc/pacman.conf <<'EOF'
 
 [dromedary]
-SigLevel = Optional TrustAll
+SigLevel = Required
 Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
 EOF
 ```
 
-Then install it. From now on it updates with the rest of the system:
+And install the app. From now on it updates with the rest of the system:
 
 ```bash
 sudo pacman -Syu dromedary
 ```
 
-The packages are built by GitHub from each version's code. They aren't signed: pacman trusts them because they come
-from this page over HTTPS.
+GitHub builds the packages from each version's code, and they're signed afterwards on the maintainer's computer, with a
+key that isn't on GitHub. Pacman refuses anything signed with another key, or not signed.
 
 ### Omarchy
 
-Omarchy writes `/etc/pacman.conf` again when you change its channel, so use the hook it has for this:
+Tell pacman to trust the key of the packages, once:
+
+```bash
+curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packaging/dromedary.asc | sudo pacman-key --add -
+```
+
+```bash
+sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+```
+
+Then add the repository. Omarchy writes `/etc/pacman.conf` again when you change its channel, so use the hook it has for
+this:
 
 ```bash
 sudo tee -a /etc/pacman.d/custom-repos.conf <<'EOF'
 [dromedary]
-SigLevel = Optional TrustAll
+SigLevel = Required
 Server = https://github.com/luisrioja/dromedary-linux/releases/latest/download
 EOF
 ```
