@@ -1,0 +1,52 @@
+# Arch moves on by itself: a new libmpv or GTK can break the published package until it's built again.
+# Every week this installs it on an up-to-date Arch, as the README says, and opens an issue if it doesn't start.
+name: Published package
+
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/published.yml, packaging/starts.sh]
+
+permissions: {}
+
+jobs:
+  starts:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install it as the README says
+        run: |
+          pacman-key --init
+          pacman-key --add packaging/dromedary.asc
+          pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+          printf '\n[dromedary]\nSigLevel = Required\nServer = https://github.com/%s/releases/latest/download\n' "$GITHUB_REPOSITORY" >> /etc/pacman.conf
+          pacman -Syu --noconfirm dromedary xorg-server-xvfb
+          pacman -Qi dromedary | grep -E '^(Version|Validated By)'
+          pacman -Q mpv gtk4 libadwaita
+      - name: It starts
+        run: dbus-run-session -- xvfb-run -a packaging/starts.sh
+        env:
+          DROMEDARY_AO: "null"
+          DROMEDARY_NO_KEYRING: "1"
+          GSK_RENDERER: cairo
+
+  report:
+    needs: starts
+    if: ${{ always() && (needs.starts.result == 'success' || needs.starts.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: .github/report.sh "${{ needs.starts.result }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
