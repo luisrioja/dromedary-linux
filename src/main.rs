@@ -61,14 +61,11 @@ fn main() -> ExitCode {
     glib::set_prgname(Some(APP_ID));
     // The demo has its own identity, so it can run next to the real app.
     let id = if demo { format!("{APP_ID}.Demo") } else { APP_ID.to_owned() };
-    let application = adw::Application::builder().application_id(id).flags(gio::ApplicationFlags::HANDLES_COMMAND_LINE).build();
+    let application = adw::Application::builder().application_id(&id).flags(gio::ApplicationFlags::HANDLES_COMMAND_LINE).build();
     if matches!(command, Command::Status | Command::Pause | Command::Quit) {
-        // These only make sense for an app that's already running.
-        if let Err(error) = application.register(gio::Cancellable::NONE) {
-            eprintln!("dromedary: {error}");
-            return ExitCode::FAILURE;
-        }
-        if !application.is_remote() {
+        // These only make sense for an app that's already running. Registering to find out would take its place
+        // for a moment, and an app opened right then would talk to this one, already leaving, and not start.
+        if !is_running(&id) {
             if command == Command::Status {
                 println!(r#"{{"playing":false}}"#);
             }
@@ -101,6 +98,19 @@ fn main() -> ExitCode {
     });
     let program = std::env::args().take(1).chain(demo.then(|| "--demo".to_owned())).chain(arguments);
     application.run_with_args(&program.collect::<Vec<_>>()).into()
+}
+
+fn is_running(id: &str) -> bool {
+    let ask = || -> Result<bool, glib::Error> {
+        let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE)?;
+        let (service, path) = ("org.freedesktop.DBus", "/org/freedesktop/DBus");
+        let reply = bus.call_sync(Some(service), path, service, "NameHasOwner", Some(&(id,).to_variant()), None, gio::DBusCallFlags::NONE, 1000, gio::Cancellable::NONE)?;
+        Ok(reply.child_value(0).get().unwrap_or_default())
+    };
+    ask().unwrap_or_else(|error| {
+        eprintln!("dromedary: {error}");
+        false
+    })
 }
 
 fn startup(application: &adw::Application, demo: bool, background: &Rc<Background>) {
