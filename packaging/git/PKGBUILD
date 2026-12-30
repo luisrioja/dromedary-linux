@@ -1,6 +1,6 @@
 # Builds the last commit of this checkout:  cd packaging/git && makepkg -si
 pkgname=dromedary-git
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Native music player for Navidrome, with Lidarr and Audiobookshelf integration (development version)'
 arch=(x86_64 aarch64)

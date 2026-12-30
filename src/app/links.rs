@@ -181,7 +181,7 @@ impl Links {
     pub fn shown(&self) -> Vec<Shown> {
         let peers = self.peers.borrow();
         let shown = peers.iter().filter_map(|(conn, peer)| {
-            let hello = peer.hello.as_ref()?;
+            let hello = peer.hello.as_ref().filter(|_| !peer.closing)?;
             let what = peer.state.item.as_ref().filter(|_| peer.open).map(text);
             Some(Shown { conn: *conn, id: hello.id.clone(), name: hello.name.clone(), open: peer.open, playing: peer.open && peer.state.playing, what })
         });
@@ -207,9 +207,16 @@ impl Links {
         let peers = self.peers.borrow();
         let Some(peer) = peers.get(&conn).filter(|peer| peer.open) else { return };
         let Some(hello) = &peer.hello else { return };
-        let (id, name, state, next) = (hello.id.clone(), hello.name.clone(), peer.state.clone(), peer.next.clone());
+        let (id, name, state, next, key) = (hello.id.clone(), hello.name.clone(), peer.state.clone(), peer.next.clone(), peer.key);
         drop(peers);
-        app().deck.control(id, name, state, next, move |message| app().links.send(conn, message));
+        // By its key: the connection may be replaced by another one with the same device.
+        app().deck.control(id, name, state, next, move |message| {
+            let links = &app().links;
+            let conn = links.peers.borrow().iter().find(|(_, peer)| peer.key == key && peer.open && !peer.closing).map(|(conn, _)| *conn);
+            if let Some(conn) = conn {
+                links.send(conn, message);
+            }
+        });
     }
 
     fn named(&self, name: Option<&str>) -> Option<Shown> {
@@ -414,7 +421,7 @@ impl Links {
             ui::pairing::close();
         }
         let id = peer.hello.as_ref().map(|hello| hello.id.clone());
-        let another = self.peers.borrow().values().any(|other| other.key == peer.key);
+        let another = self.peers.borrow().values().any(|other| other.key == peer.key && !other.closing);
         if let Some(hello) = peer.hello.filter(|hello| !another && app().deck.target().is_some_and(|(id, _)| id == hello.id)) {
             app().deck.release();
             app().toast(&trf("%@ ya no está disponible", &[&hello.name]));
@@ -434,7 +441,11 @@ impl Links {
             None => return,
         };
         match message {
-            Message::Hello { version, id, name, run, paired, .. } if version >= 1 => self.on_hello(conn, Hello { id, name, run, paired }),
+            Message::Hello { version, id, name, run, paired, .. } if version >= 1 => {
+                // It may come from a stranger.
+                let name = name.chars().filter(|letter| !letter.is_control()).take(60).collect();
+                self.on_hello(conn, Hello { id, name, run, paired });
+            }
             Message::Bye => self.hang_up(conn),
             Message::PairRequest { .. } | Message::PairNonce { .. } | Message::PairReveal { .. } | Message::PairAccept | Message::PairReject => self.on_pairing(conn, message),
             Message::State(state) if open => {

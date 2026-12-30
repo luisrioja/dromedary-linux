@@ -142,6 +142,7 @@ play something start it without a window.
 | `dromedary station "Radio 3"` | Plays a radio station |
 | `dromedary open search` | Opens a screen: `nowplaying`, `home`, `new`, `downloads`, `radio`, `podcasts`, `library`, `search` |
 | `dromedary continue [device]` | Carry on here with what plays on another of your devices |
+| `dromedary control [device]` | Send the commands that follow to a connected device; without a name, to this computer again |
 | `dromedary status` | What's playing, as JSON |
 
 ## Keyboard
@@ -171,6 +172,22 @@ version: checked with 0.66).
 
 Anyone with an account on your Navidrome can see what you play and the name of the device. The name can be changed,
 and the feature turned off, in Settings → Playback.
+
+### On the same network
+
+Dromedary finds your other devices by itself. Connect with each one once: both screens show the same number, and you accept
+on both. From then on, choose it in the devices menu and the whole player shows and controls it: play, pause, skip, volume,
+queue, podcasts and radio, also from the media keys and the terminal (`dromedary control iphone`, then `dromedary next`).
+You can also send there what plays here, or bring it here.
+
+- Connections are direct and encrypted, only between devices you have accepted. Nothing goes through anybody's server.
+- An iPhone can be controlled while it plays, or with Dromedary on screen. Otherwise iOS puts it to sleep, and it leaves the
+  list.
+- Two computers whose firewalls refuse incoming connections, as Omarchy's does, can't reach each other. Open the port on one:
+
+  ```bash
+  sudo ufw allow from 192.168.0.0/16 to any port 47533 proto tcp
+  ```
 
 How it works, and what is planned next, is in [`docs/devices.md`](docs/devices.md).
 
@@ -207,7 +224,7 @@ cargo test
 - `src/player/`: libmpv, queue, lyrics and MPRIS.
 - `src/app/`: state, favorites, downloads, session, theme and commands.
 - `src/ui/`: window and screens. Lists and grids only build the rows in view.
-- `docs/devices.md`: how the apps see and continue each other's music. `tests/fixtures/devices.json` has the cases that all
+- `docs/devices.md`: how the apps see and continue each other's music. `tests/fixtures/devices.json` and `link.json` have the cases that all
   of them have to pass.
 - `i18n/strings.json`: the texts. The key is the Spanish text, and the tests fail if a translation is missing.
 - `dev/make_library.py` makes a music library to test with a local Navidrome, and `dev/mock_servers.py` stands in for
