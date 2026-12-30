@@ -26,7 +26,7 @@ curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packa
 ```
 
 ```bash
-sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+sudo pacman-key --lsign-key 17051AE727ABC224EA9BF6E5120EA388860A9FC9
 ```
 
 Then add the repository to `/etc/pacman.conf`:
@@ -58,7 +58,7 @@ curl -fsS https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/packa
 ```
 
 ```bash
-sudo pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+sudo pacman-key --lsign-key 17051AE727ABC224EA9BF6E5120EA388860A9FC9
 ```
 
 Then add the repository. Omarchy writes `/etc/pacman.conf` again when you change its channel, so use the hook it has for
