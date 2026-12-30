@@ -199,6 +199,12 @@ Choosing a device makes the whole player show it and control it, with a way back
 - What plays here can be sent there, with `load`, and is paused here.
 - The device is listed for as long as the connection lasts, whatever phase 1 says about it.
 
+Checked on an iPhone 14 with iOS 27: with the screen locked and music playing, the connection stays open and orders from a
+Mac work. Nothing special is needed for it, only the background audio that a player already has.
+
+On Apple systems the user has to allow the local network, and until then the listener and the browser say that they're
+ready but nothing is announced or found. macOS may ask a second time, for the first call.
+
 What each system allows:
 
 | | Can be controlled | Can control |
