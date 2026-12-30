@@ -31,7 +31,7 @@ pub enum Message {
     Ping,
     Bye,
     State(State),
-    Queue { next: Vec<Queued> },
+    Queue { entries: Vec<Queued> },
     Play,
     Pause,
     Next,

@@ -452,15 +452,15 @@ impl Links {
                     self.changed();
                 }
             }
-            Message::Queue { next } if open => {
+            Message::Queue { entries } if open => {
                 let controlled = {
                     let mut peers = self.peers.borrow_mut();
                     let Some(peer) = peers.get_mut(&conn) else { return };
-                    peer.next = next.clone();
+                    peer.next = entries.clone();
                     app().deck.target().map(|(id, _)| id) == peer.hello.as_ref().map(|hello| hello.id.clone())
                 };
                 if controlled {
-                    app().deck.set_queue(next);
+                    app().deck.set_queue(entries);
                 }
             }
             message if open => self.obey(message),
@@ -652,8 +652,8 @@ fn own_state() -> Message {
 }
 
 fn own_queue() -> Message {
-    let next = app().player.up_next().iter().take(NEXT).map(|entry| Queued { entry: entry.uid.to_string(), item: WireItem::from(&*entry.item) }).collect();
-    Message::Queue { next }
+    let entries = app().player.up_next().iter().take(NEXT).map(|entry| Queued { entry: entry.uid.to_string(), item: WireItem::from(&*entry.item) }).collect();
+    Message::Queue { entries }
 }
 
 /// The addresses that an item from another device has in this one.

@@ -108,7 +108,7 @@
   },
   {
    "type": "queue",
-   "next": [
+   "entries": [
     {
      "entry": "18",
      "item": {

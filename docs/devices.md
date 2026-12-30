@@ -162,11 +162,11 @@ When it opens, and then whenever something changes, each sends its own `state`, 
 
     {"type":"state","entry":"17","item":{…},"playing":true,"buffering":false,"position":61.2,"duration":215,
      "rate":1,"volume":80,"shuffle":false,"repeat":"off"}
-    {"type":"queue","next":[{"entry":"18","item":{…}}]}
+    {"type":"queue","entries":[{"entry":"18","item":{…}}]}
 
 - `position` is the one at the moment of sending; whoever receives it moves it on. `repeat` is `off`, `all` or `one`.
 - `entry` names a place in the queue, since a song can be there twice. It only means something to its owner.
-- `next` is what comes after the current item, up to 200 entries.
+- `entries` is what comes after the current item, up to 200 entries.
 - Without anything loaded, `item` is missing.
 - `item` has `source` (`song`, `podcast` or `radio`), `id` and `title`, and if known `subtitle`, `album`, `albumId`,
   `artistId`, `cover` (Navidrome's), `podcast` (the Audiobookshelf library item of an episode), `duration` and `starred`.
