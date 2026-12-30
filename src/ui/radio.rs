@@ -106,13 +106,13 @@ fn station_tile(index: usize, station: Station) -> gtk::Button {
     let tile = gtk::Button::builder().child(&content).css_classes(["tile", "station", &search::color_class(index)]).build();
     let id = station.id.clone();
     let refresh = move |_: &gtk::Button| {
-        let player = &app().player;
+        let player = &app().deck;
         let current = player.current().is_some_and(|item| item.source == Source::Radio && item.id == id);
         playing.set_visible(current && player.is_playing());
     };
     refresh(&tile);
-    watch(&app().player, "track", &tile, refresh.clone());
-    watch(&app().player, "state", &tile, refresh);
+    watch(&app().deck, "track", &tile, refresh.clone());
+    watch(&app().deck, "state", &tile, refresh);
     tile.connect_clicked(move |_| app().play_station(&station));
     tile
 }

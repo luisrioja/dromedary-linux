@@ -87,8 +87,8 @@ impl SongRow {
 
         this.imp().numbered.set(numbered);
         let _ = this.imp().parts.set(imp::Parts { number, playing, artwork, title, artist, star, downloaded });
-        watch(&app().player, "track", &this, Self::refresh);
-        watch(&app().player, "state", &this, Self::refresh);
+        watch(&app().deck, "track", &this, Self::refresh);
+        watch(&app().deck, "state", &this, Self::refresh);
         watch(&app().bus, "stars", &this, Self::refresh);
         watch(&app().downloads, "changed", &this, Self::refresh);
         this
@@ -116,12 +116,12 @@ impl SongRow {
         let song = self.imp().song.borrow();
         let Some(song) = &*song else { return };
         let (app, parts) = (app(), self.parts());
-        let current = app.player.is_current_song(&song.id);
+        let current = app.deck.is_current_song(&song.id);
         if self.imp().numbered.get() {
             parts.number.set_visible(!current);
             parts.playing.set_visible(current);
             if current {
-                parts.playing.set_icon_name(Some(if app.player.is_playing() { "dromedary-waveform-symbolic" } else { "dromedary-speaker-symbolic" }));
+                parts.playing.set_icon_name(Some(if app.deck.is_playing() { "dromedary-waveform-symbolic" } else { "dromedary-speaker-symbolic" }));
             }
         } else if current {
             parts.title.add_css_class("accent");

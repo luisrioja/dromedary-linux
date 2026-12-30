@@ -1,6 +1,7 @@
 //! Queue-based player behind every screen, the media keys and the terminal commands.
 //! mpv holds the current file plus the next one, already open, for gapless transitions.
 
+pub mod deck;
 pub mod item;
 pub mod mpris;
 pub mod mpv;

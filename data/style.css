@@ -160,6 +160,8 @@ popover.app-menu > contents { padding: 6px; }
 .small-pill { min-height: 26px; padding: 0 14px; border-radius: 99px; font-size: 13px; }
 .devices-title { margin: 6px 0 2px; }
 .device { padding: 6px 8px; font-weight: 400; }
+.device-actions { margin-left: 26px; }
+.pairing-code { font-size: 34px; font-weight: 700; letter-spacing: 2px; }
 .player-open { padding: 4px 8px; font-weight: 400; }
 .player-title { font-weight: 600; font-size: 14px; }
 

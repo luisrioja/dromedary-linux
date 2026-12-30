@@ -3,6 +3,7 @@
 mod api;
 mod app;
 mod core;
+mod link;
 mod player;
 mod ui;
 
@@ -92,6 +93,7 @@ fn main() -> ExitCode {
     }));
     application.connect_shutdown(move |_| {
         app().devices.leave();
+        app().links.leave();
         app().player.stop();
         if demo {
             core::config::remove_demo_paths();
@@ -137,7 +139,7 @@ fn startup(application: &adw::Application, demo: bool, background: &Rc<Backgroun
     if let Some(connection) = application.dbus_connection() {
         let raise = glib::clone!(#[weak] application, move || ui::window::present(&application, None));
         let quit = glib::clone!(#[weak] application, move || quit(&application));
-        player::mpris::export(&shared.player, &connection, raise, quit, || session::restore(0));
+        player::mpris::export(&shared.deck, &connection, raise, quit, || session::restore(0));
     }
     for signal in ["track", "state"] {
         shared.player.connect_local(signal, false, glib::clone!(#[weak] application, #[strong] background, #[upgrade_or] None, move |_| {

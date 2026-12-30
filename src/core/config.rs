@@ -106,6 +106,14 @@ impl Default for Config {
     }
 }
 
+/// Another device that the user trusts, known by its public key.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Paired {
+    pub id: String,
+    pub name: String,
+    pub key: String,
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct State {
@@ -116,6 +124,8 @@ pub struct State {
     pub audio_device: String,
     /// Tells this device from the user's others. Made up the first time it's needed.
     pub device_id: String,
+    /// Devices that may control this one.
+    pub paired: Vec<Paired>,
     pub search_recents: Vec<String>,
     pub last_station: String,
     pub lidarr_quality: i64,
@@ -132,6 +142,7 @@ impl Default for State {
             volume: 100.0,
             audio_device: "auto".into(),
             device_id: String::new(),
+            paired: Vec::new(),
             search_recents: Vec::new(),
             last_station: String::new(),
             lidarr_quality: 0,

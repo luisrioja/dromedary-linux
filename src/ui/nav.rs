@@ -80,6 +80,7 @@ impl Page {
         let reload = icon_button("dromedary-refresh-symbolic", &format!("{} (F5)", tr("Actualizar")));
         reload.connect_clicked(|_| window::reload());
         self.header.pack_end(&reload);
+        self.header.pack_end(&super::devices::button());
         self
     }
 }

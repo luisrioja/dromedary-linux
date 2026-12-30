@@ -3,9 +3,9 @@
 use super::artwork::{self, Artwork, Shape};
 use super::list::{List, MediaRow, scrolled};
 use super::{cards, column, icon, icon_button, lyrics, menu, row, text, watch, window, With};
-use crate::app::{app, spawn};
+use crate::app::app;
 use crate::core::format::playback_time;
-use crate::core::i18n::{tr, trf};
+use crate::core::i18n::tr;
 use crate::player::queue::{Entry, Repeat};
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -150,7 +150,7 @@ pub fn toggle() {
 
 pub fn present() {
     let Some(parent) = window::current() else { return };
-    if app().player.current().is_none() || OPEN.with_borrow(Weak::upgrade).is_some() {
+    if app().deck.current().is_none() || OPEN.with_borrow(Weak::upgrade).is_some() {
         return;
     }
     let cover = Artwork::new(Shape::Fit, 12.0, cards::NOTE).with_shadow();
@@ -252,10 +252,10 @@ pub fn present() {
     this.show_position();
     OPEN.set(Rc::downgrade(&this));
     // Smooth enough for the scrubber and the lyrics; the rest of the time once a second does.
-    app().player.set_position_step(0.2);
+    app().deck.set_position_step(0.2);
     let owner = RefCell::new(Some(this));
     dialog.connect_closed(move |_| {
-        app().player.set_position_step(1.0);
+        app().deck.set_position_step(1.0);
         OPEN.set(Weak::new());
         drop(owner.take());
     });
@@ -266,7 +266,7 @@ pub fn present() {
 
 impl NowPlaying {
     fn connect(self: &Rc<Self>) {
-        let player = &app().player;
+        let player = &app().deck;
         let on = |signal: &str, action: fn(&Rc<Self>)| {
             watch(player, signal, &self.backdrop, glib::clone!(#[weak(rename_to = this)] self, move |_| action(&this)));
         };
@@ -279,13 +279,13 @@ impl NowPlaying {
         on("state", Self::show_state);
         on("position", Self::show_position);
         on("seeked", Self::show_position);
-        self.back.connect_clicked(|_| app().player.backward());
-        self.toggle.connect_clicked(|_| app().player.toggle());
-        self.forward.connect_clicked(|_| app().player.forward());
+        self.back.connect_clicked(|_| app().deck.backward());
+        self.toggle.connect_clicked(|_| app().deck.toggle());
+        self.forward.connect_clicked(|_| app().deck.forward());
         self.rate.connect_clicked(|button| {
             let entries = [0.75, 1.0, 1.25, 1.5, 2.0].map(|rate| {
-                let mark = if app().player.rate() == rate { "dromedary-check-symbolic" } else { "" };
-                menu::action(&rate_label(rate), mark, move || app().player.set_rate(rate))
+                let mark = if app().deck.rate() == rate { "dromedary-check-symbolic" } else { "" };
+                menu::action(&rate_label(rate), mark, move || app().deck.set_rate(rate))
             });
             menu::popup(button, None, entries.into());
         });
@@ -297,7 +297,7 @@ impl NowPlaying {
                 this.scrubbing.set(Some(value));
                 this.show_position();
             } else {
-                app().player.seek(value);
+                app().deck.seek(value);
             }
             glib::Propagation::Proceed
         }));
@@ -308,7 +308,7 @@ impl NowPlaying {
                 gdk::EventType::ButtonRelease | gdk::EventType::TouchEnd | gdk::EventType::TouchCancel => {
                     this.pressed.set(false);
                     if let Some(value) = this.scrubbing.take() {
-                        app().player.seek(value);
+                        app().deck.seek(value);
                     }
                 }
                 _ => {}
@@ -319,7 +319,7 @@ impl NowPlaying {
     }
 
     fn show_track(self: &Rc<Self>) {
-        let Some(item) = app().player.current() else {
+        let Some(item) = app().deck.current() else {
             self.dialog.close();
             return;
         };
@@ -343,7 +343,7 @@ impl NowPlaying {
     }
 
     fn show_state(self: &Rc<Self>) {
-        let player = &app().player;
+        let player = &app().deck;
         let live = player.current().is_some_and(|item| item.is_live());
         if player.is_playing() {
             set_icon(&self.toggle, if live { "dromedary-stop-symbolic" } else { "dromedary-pause-symbolic" }, tr("Pausa"));
@@ -355,7 +355,7 @@ impl NowPlaying {
     }
 
     fn show_position(self: &Rc<Self>) {
-        let player = &app().player;
+        let player = &app().deck;
         let position = self.scrubbing.get().unwrap_or(player.position());
         let duration = player.duration();
         self.scale.set_range(0.0, duration.max(1.0));
@@ -373,12 +373,12 @@ fn rate_label(rate: f64) -> String {
 
 /// Volume and audio outputs, the counterpart of the AirPlay button.
 fn show_output(button: &gtk::Button) {
-    let player = &app().player;
+    let player = &app().deck;
     let volume = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0.0, 100.0, 5.0);
     volume.set_value(player.volume());
     volume.set_hexpand(true);
     volume.set_draw_value(false);
-    volume.connect_value_changed(|scale| app().player.set_volume(scale.value()));
+    volume.connect_value_changed(|scale| app().deck.set_volume(scale.value()));
     let content = column(6).with(&row(8).with(&icon("dromedary-speaker-symbolic", &[])).with(&volume));
     let devices = player.devices();
     if !devices.is_empty() {
@@ -393,56 +393,19 @@ fn show_output(button: &gtk::Button) {
         group.get_or_insert_with(|| check.clone());
         check.connect_toggled(move |check| {
             if check.is_active() {
-                app().player.set_device(&device.name);
+                app().deck.set_device(&device.name);
             }
         });
         content.append(&check);
     }
-    let elsewhere = other_devices();
-    content.append(&elsewhere);
+    let others = super::devices::list();
+    let separator = gtk::Separator::new(gtk::Orientation::Horizontal);
+    others.bind_property("visible", &separator, "visible").sync_create().build();
+    content.append(&separator);
+    content.append(&others);
     content.add_css_class("filter-content");
     let popover = gtk::Popover::builder().child(&content).width_request(300).position(gtk::PositionType::Top).build();
     menu::present(&popover, button, None);
-}
-
-/// What plays on the user's other devices. Choosing one carries on with it here.
-fn other_devices() -> gtk::Box {
-    let content = column(2);
-    let show = |content: &gtk::Box| {
-        while let Some(child) = content.first_child() {
-            content.remove(&child);
-        }
-        let devices = app().devices.others();
-        content.set_visible(!devices.is_empty());
-        content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        content.append(&text(tr("Otros dispositivos"), &["heading", "devices-title"]));
-        for device in devices {
-            let title = trf(if device.playing { "Sonando en %@" } else { "En pausa en %@" }, &[&device.name]);
-            let texts = column(0).with(&text(&title, &[])).with(&text(&device.what(), &["dim-label", "tiny"]));
-            texts.set_hexpand(true);
-            let line = row(10).with(&icon("dromedary-devices-symbolic", &[if device.playing { "accent" } else { "dim-label" }])).with(&texts);
-            let button = gtk::Button::builder().child(&line).css_classes(["flat", "device"]).tooltip_text(tr("Seguir aquí")).build();
-            button.connect_clicked(move |button| {
-                if let Some(popover) = button.ancestor(gtk::Popover::static_type()).and_downcast::<gtk::Popover>() {
-                    popover.popdown();
-                }
-                spawn(app().devices.continue_here(device.clone()));
-            });
-            content.append(&button);
-        }
-    };
-    show(&content);
-    watch(&app().bus, "devices", &content, show);
-    let shown = Rc::new(Cell::new(false));
-    // The popover may be closed in more than one way, but it always goes away.
-    app().devices.list_shown(true);
-    shown.set(true);
-    content.connect_destroy(move |_| {
-        if shown.replace(false) {
-            app().devices.list_shown(false);
-        }
-    });
-    content
 }
 
 // MARK: Queue
@@ -451,9 +414,9 @@ fn queue_panel() -> gtk::Widget {
     let title = text(tr("A continuación"), &["heading"]);
     title.set_hexpand(true);
     let shuffle = gtk::Button::builder().icon_name("dromedary-shuffle-symbolic").css_classes(["np-panel", "chip"]).build();
-    shuffle.connect_clicked(|_| app().player.toggle_shuffle());
+    shuffle.connect_clicked(|_| app().deck.toggle_shuffle());
     let repeat = gtk::Button::builder().css_classes(["np-panel", "chip"]).tooltip_text(tr("Cambiar repetición")).build();
-    repeat.connect_clicked(|_| app().player.cycle_repeat());
+    repeat.connect_clicked(|_| app().deck.cycle_repeat());
 
     let list = Rc::new(List::new(
         queue_row,
@@ -464,17 +427,17 @@ fn queue_panel() -> gtk::Widget {
         |_, entry| {
             // Not now: it changes the list while the list is calling us.
             let uid = entry.uid;
-            glib::idle_add_local_once(move || app().player.jump(uid));
+            glib::idle_add_local_once(move || app().deck.jump(uid));
         },
     ));
     let scroller = scrolled(&list.view);
     let content = column(8).with(&row(8).with(&title).with(&shuffle).with(&repeat)).with(&scroller);
 
-    let show = glib::clone!(#[strong] list, move |_: &gtk::Box| list.update(app().player.up_next(), |a, b| a.uid == b.uid));
+    let show = glib::clone!(#[strong] list, move |_: &gtk::Box| list.update(app().deck.up_next(), |a, b| a.uid == b.uid));
     show(&content);
-    watch(&app().player, "queue", &content, show);
+    watch(&app().deck, "queue", &content, show);
     let state = move |_: &gtk::Box| {
-        let player = &app().player;
+        let player = &app().deck;
         let on = |button: &gtk::Button, on: bool| if on { button.add_css_class("on") } else { button.remove_css_class("on") };
         on(&shuffle, player.shuffled());
         shuffle.set_tooltip_text(Some(if player.shuffled() { tr("Desactivar aleatorio") } else { tr("Activar aleatorio") }));
@@ -482,7 +445,7 @@ fn queue_panel() -> gtk::Widget {
         repeat.set_icon_name(if player.repeat() == Repeat::One { "dromedary-repeat-one-symbolic" } else { "dromedary-repeat-symbolic" });
     };
     state(&content);
-    watch(&app().player, "state", &content, state);
+    watch(&app().deck, "state", &content, state);
     content.upcast()
 }
 
@@ -494,7 +457,7 @@ fn queue_row() -> MediaRow {
     remove.add_css_class("np-dim");
     remove.connect_clicked(glib::clone!(#[weak] row, move |_| {
         let uid = uid(&row);
-        glib::idle_add_local_once(move || app().player.remove_from_up_next(uid));
+        glib::idle_add_local_once(move || app().deck.remove_from_up_next(uid));
     }));
     row.trailing().append(&remove);
     row.trailing().append(&icon("dromedary-grip-symbolic", &["np-dim"]));
@@ -510,7 +473,7 @@ fn queue_row() -> MediaRow {
     drop.connect_drop(move |target, value, _, _| {
         let (Some(row), Ok(moved)) = (target.widget().and_downcast::<MediaRow>(), value.get::<u64>()) else { return false };
         let target = uid(&row);
-        glib::idle_add_local_once(move || app().player.move_in_up_next(moved, target));
+        glib::idle_add_local_once(move || app().deck.move_in_up_next(moved, target));
         true
     });
     row.add_controller(drop);

@@ -4,6 +4,7 @@ pub mod appearance;
 pub mod commands;
 pub mod devices;
 pub mod downloads;
+pub mod links;
 pub mod omarchy;
 pub mod podcasts;
 pub mod session;
@@ -16,9 +17,11 @@ use crate::core::http::{Error, Result};
 use crate::core::i18n::tr;
 use crate::core::{background, secrets};
 use crate::player::item::{Item, Source};
+use crate::player::deck::Deck;
 use crate::player::{Player, Progress};
 use devices::Devices;
 use downloads::Downloads;
+use links::Links;
 use gtk::glib;
 use gtk::glib::prelude::*;
 use gtk::glib::subclass::prelude::*;
@@ -61,9 +64,13 @@ glib::wrapper! {
 pub struct App {
     pub config: RefCell<Config>,
     pub state: RefCell<State>,
+    /// The player of this computer.
     pub player: Player,
+    /// What the interface controls: that player, or another device's.
+    pub deck: Deck,
     pub downloads: Downloads,
     pub devices: Devices,
+    pub links: Links,
     pub bus: Bus,
     pub demo: bool,
     subsonic: RefCell<Option<Subsonic>>,
@@ -94,12 +101,15 @@ pub fn spawn(future: impl Future<Output = ()> + 'static) {
 impl App {
     pub fn start(demo: bool) -> &'static App {
         let state = State::load();
+        let player = Player::new(state.volume, &state.audio_device);
         let this: &'static App = Box::leak(Box::new(App {
             config: RefCell::new(Config::load()),
-            player: Player::new(state.volume, &state.audio_device),
+            deck: Deck::new(&player, links::dress),
+            player,
             state: RefCell::new(state),
             downloads: Downloads::load(),
             devices: Devices::default(),
+            links: Links::default(),
             bus: glib::Object::new(),
             demo,
             subsonic: RefCell::default(),
@@ -122,6 +132,7 @@ impl App {
         });
         session::keep_saved(this);
         devices::start(this);
+        links::start(this);
         this
     }
 
@@ -145,7 +156,9 @@ impl App {
             self.lidarr.replace(lidarr.and_then(|(server, key)| Lidarr::new(&server, &key)));
             self.audiobookshelf.replace(audiobookshelf.and_then(|(server, password)| Audiobookshelf::new(&server, &password)));
         }
-        self.ready.set(true);
+        if !self.ready.replace(true) {
+            app().links.restart();
+        }
         self.bus.emit_by_name::<()>("servers", &[]);
     }
 
@@ -239,7 +252,7 @@ impl App {
     }
 
     pub fn play<'a>(&self, songs: impl IntoIterator<Item = &'a Song>, start: usize, shuffled: bool) {
-        self.player.play(self.items(songs), start, shuffled, 0.0);
+        self.deck.play(self.items(songs), start, shuffled, 0.0);
     }
 
     pub fn play_from(&self, songs: &[Song], start: usize, position: f64) {
@@ -247,11 +260,11 @@ impl App {
     }
 
     pub fn play_next<'a>(&self, songs: impl IntoIterator<Item = &'a Song>) {
-        self.player.play_next(self.items(songs));
+        self.deck.play_next(self.items(songs));
     }
 
     pub fn play_later<'a>(&self, songs: impl IntoIterator<Item = &'a Song>) {
-        self.player.play_later(self.items(songs));
+        self.deck.play_later(self.items(songs));
     }
 
     pub fn play_station(&self, station: &Station) {
@@ -270,7 +283,7 @@ impl App {
             stream_url: station.stream_url.clone(),
             artwork_url: None,
         };
-        self.player.play(vec![item], 0, false, 0.0);
+        self.deck.play(vec![item], 0, false, 0.0);
     }
 
     pub async fn play_episode(&self, episode: Episode, podcast: String, podcast_title: String, resume_at: f64) {
@@ -297,7 +310,7 @@ impl App {
                     stream_url,
                     artwork_url,
                 };
-                self.player.play(vec![item], 0, false, resume_at);
+                self.deck.play(vec![item], 0, false, resume_at);
             }
             Err(error) => self.toast(&error.to_string()),
         }

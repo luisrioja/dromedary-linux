@@ -1,6 +1,6 @@
 //! MPRIS over GLib's own D-Bus: media keys, `playerctl`, Waybar, hyprlock and headphone buttons.
 
-use super::Player;
+use super::deck::Deck;
 use super::queue::Repeat;
 use crate::core::RUNTIME;
 use crate::ui::artwork;
@@ -60,7 +60,7 @@ const XML: &str = r#"<node>
 </node>"#;
 
 struct Mpris {
-    player: Player,
+    player: Deck,
     connection: gio::DBusConnection,
     /// A local file: the server's artwork URL carries credentials, and the bus is not private.
     art: RefCell<Option<(u64, String)>>,
@@ -74,7 +74,7 @@ fn micros(seconds: f64) -> i64 {
 }
 
 /// `raise` presents the window and `restore` resumes the saved session when nothing is loaded.
-pub fn export(player: &Player, connection: &gio::DBusConnection, raise: impl Fn() + 'static, quit: impl Fn() + 'static, restore: impl Fn() + 'static) {
+pub fn export(player: &Deck, connection: &gio::DBusConnection, raise: impl Fn() + 'static, quit: impl Fn() + 'static, restore: impl Fn() + 'static) {
     let Ok(node) = gio::DBusNodeInfo::for_xml(XML) else { return };
     let mpris = Rc::new(Mpris {
         player: player.clone(),

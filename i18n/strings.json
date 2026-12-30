@@ -10,6 +10,11 @@
       "de": "%@ (%@ frei)",
       "nl": "%@ (%@ vrij)"
     },
+    "%@ no está conectado": {
+      "en": "%@ isn't connected",
+      "de": "%@ ist nicht verbunden",
+      "nl": "%@ is niet verbonden"
+    },
     "%@ no está configurado": {
       "en": "%@ isn't set up",
       "de": "%@ ist nicht eingerichtet",
@@ -20,10 +25,20 @@
       "de": "%@ ist nicht eingerichtet. Füge es in den Einstellungen hinzu.",
       "nl": "%@ is niet ingesteld. Voeg het toe in Instellingen."
     },
+    "%@ no ha aceptado la conexión. Abre Dromedary allí e inténtalo otra vez.": {
+      "en": "%@ hasn't accepted the connection. Open Dromedary there and try again.",
+      "de": "%@ hat die Verbindung nicht angenommen. Öffne dort Dromedary und versuch es noch mal.",
+      "nl": "%@ heeft de verbinding niet geaccepteerd. Open Dromedary daar en probeer het opnieuw."
+    },
     "%@ se pausará en unos segundos": {
       "en": "%@ will pause in a few seconds",
       "de": "%@ pausiert in wenigen Sekunden",
       "nl": "%@ pauzeert over enkele seconden"
+    },
+    "%@ ya no está disponible": {
+      "en": "%@ is no longer available",
+      "de": "%@ ist nicht mehr verfügbar",
+      "nl": "%@ is niet meer beschikbaar"
     },
     "%lld": {
       "en": "%lld",
@@ -84,6 +99,11 @@
       "en": "Refresh",
       "de": "Aktualisieren",
       "nl": "Vernieuwen"
+    },
+    "Ahora acéptalo en el otro dispositivo.": {
+      "en": "Now accept it on the other device.",
+      "de": "Bestätige es jetzt auf dem anderen Gerät.",
+      "nl": "Accepteer het nu op het andere apparaat."
     },
     "Ahora suena en %@": {
       "en": "Now playing on %@",
@@ -355,15 +375,35 @@
       "de": "Abgeschlossen",
       "nl": "Voltooid"
     },
+    "Comprueba que en su pantalla sale el mismo número. A partir de ahora cada uno podrá ver y controlar lo que suena en el otro.": {
+      "en": "Check that its screen shows the same number. From now on, each will be able to see and control what plays on the other.",
+      "de": "Prüfe, ob dort dieselbe Zahl steht. Ab jetzt kann jedes Gerät sehen und steuern, was auf dem anderen läuft.",
+      "nl": "Controleer of daar hetzelfde nummer staat. Vanaf nu kan elk apparaat zien en bedienen wat er op het andere speelt."
+    },
+    "Con tu versión de Navidrome solo se ven los que están en la misma red.": {
+      "en": "With your version of Navidrome, only those on the same network are seen.",
+      "de": "Mit deiner Navidrome-Version sind nur die im selben Netzwerk zu sehen.",
+      "nl": "Met jouw versie van Navidrome zie je alleen die op hetzelfde netwerk."
+    },
     "Conectado": {
       "en": "Connected",
       "de": "Verbunden",
       "nl": "Verbonden"
     },
+    "Conectado con %@": {
+      "en": "Connected to %@",
+      "de": "Mit %@ verbunden",
+      "nl": "Verbonden met %@"
+    },
     "Conectando…": {
       "en": "Connecting…",
       "de": "Verbindung wird hergestellt …",
       "nl": "Verbinden…"
+    },
+    "Conectar": {
+      "en": "Connect",
+      "de": "Verbinden",
+      "nl": "Verbinden"
     },
     "Continuar escuchando": {
       "en": "Continue Listening",
@@ -374,6 +414,16 @@
       "en": "Password",
       "de": "Passwort",
       "nl": "Wachtwoord"
+    },
+    "Controlando %@": {
+      "en": "Controlling %@",
+      "de": "Du steuerst %@",
+      "nl": "Je bedient %@"
+    },
+    "Controlar": {
+      "en": "Control",
+      "de": "Steuern",
+      "nl": "Bedienen"
     },
     "Cualquiera": {
       "en": "Any",
@@ -525,6 +575,11 @@
       "de": "In Warteschlange",
       "nl": "In wachtrij"
     },
+    "En la misma red, sin conectar": {
+      "en": "On the same network, not connected",
+      "de": "Im selben Netzwerk, nicht verbunden",
+      "nl": "Op hetzelfde netwerk, niet verbonden"
+    },
     "En pausa": {
       "en": "Paused",
       "de": "Pausiert",
@@ -554,6 +609,11 @@
       "en": "Sent to the download client",
       "de": "An den Download-Client gesendet",
       "nl": "Naar de downloadclient verstuurd"
+    },
+    "Enviar allí": {
+      "en": "Play there",
+      "de": "Dort abspielen",
+      "nl": "Daar afspelen"
     },
     "Episodio sin audio": {
       "en": "Episode has no audio",
@@ -780,15 +840,15 @@
       "de": "Navidrome ist erforderlich. Lidarr aktiviert „Neu“, Audiobookshelf die Podcasts und Benachrichtigungen zu neuen Folgen.",
       "nl": "Navidrome is verplicht. Lidarr activeert Nieuw, Audiobookshelf de podcasts en meldingen voor nieuwe afleveringen."
     },
-    "Necesita una versión más reciente de Navidrome.": {
-      "en": "It needs a newer version of Navidrome.",
-      "de": "Dafür ist eine neuere Navidrome-Version nötig.",
-      "nl": "Hiervoor is een nieuwere versie van Navidrome nodig."
-    },
     "Ninguno": {
       "en": "None",
       "de": "Keine",
       "nl": "Geen"
+    },
+    "No es el mismo": {
+      "en": "It's not the same",
+      "de": "Andere Zahl",
+      "nl": "Niet hetzelfde"
     },
     "No hay descargas en curso": {
       "en": "No downloads in progress",
@@ -839,6 +899,11 @@
       "en": "Uses %@",
       "de": "Belegt %@",
       "nl": "Gebruikt %@"
+    },
+    "Olvidar": {
+      "en": "Forget",
+      "de": "Entfernen",
+      "nl": "Vergeten"
     },
     "Ordenar por": {
       "en": "Sort By",
@@ -924,6 +989,11 @@
       "en": "Protocol",
       "de": "Protokoll",
       "nl": "Protocol"
+    },
+    "Puede ver y controlar lo que suena aquí": {
+      "en": "It can see and control what plays here",
+      "de": "Kann sehen und steuern, was hier läuft",
+      "nl": "Kan zien en bedienen wat hier speelt"
     },
     "Quitar": {
       "en": "Remove",
@@ -1210,6 +1280,11 @@
       "de": "Lautstärke und Audioausgabe",
       "nl": "Volume en audio-uitvoer"
     },
+    "Volver a este ordenador": {
+      "en": "Back to this computer",
+      "de": "Zurück zu diesem Computer",
+      "nl": "Terug naar deze computer"
+    },
     "Ya no me encanta": {
       "en": "Remove from Loved",
       "de": "Kein Lieblingstitel mehr",
@@ -1249,6 +1324,11 @@
       "en": "· CF %lld",
       "de": "· CF %lld",
       "nl": "· CF %lld"
+    },
+    "¿Conectar con %@?": {
+      "en": "Connect to %@?",
+      "de": "Mit %@ verbinden?",
+      "nl": "Verbinden met %@?"
     },
     "¿Descargar esta versión?": {
       "en": "Download this release?",

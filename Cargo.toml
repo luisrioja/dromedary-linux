@@ -19,11 +19,14 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 libc = "0.2"
 libsecret = "0.9"
 md-5 = "0.11"
+mdns-sd = { version = "0.23", default-features = false, features = ["async"] }
 reqwest = { version = "0.13", features = ["gzip", "brotli", "stream"] }
 serde = { version = "1", features = ["derive", "rc"] }
 serde_json = { version = "1", features = ["raw_value"] }
+sha2 = "0.11"
+snow = "0.10"
 time = { version = "0.3", features = ["parsing"] }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "sync", "time"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "io-util", "net", "sync", "time"] }
 toml = "0.9"
 
 [build-dependencies]

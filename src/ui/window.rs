@@ -1,7 +1,7 @@
 //! The main window: sidebar, a navigation stack per section, the mini player and the keyboard shortcuts.
 
 use super::nav::Page;
-use super::{artwork, column, home, icon, library, lidarr, now_playing, player_bar, radio, row, search, settings, text, watch, With};
+use super::{artwork, column, devices, home, icon, library, lidarr, now_playing, player_bar, radio, row, search, settings, text, watch, With};
 use crate::APP_ID;
 use crate::app::commands::Screen;
 use crate::app::{app, session};
@@ -127,7 +127,7 @@ impl Window {
         let toasts = adw::ToastOverlay::new();
         toasts.set_child(Some(&split));
         toasts.set_vexpand(true);
-        let content = column(0).with(&toasts).with(&player_bar::elsewhere()).with(&player_bar::build()).with(&switcher);
+        let content = column(0).with(&toasts).with(&devices::bar()).with(&player_bar::build()).with(&switcher);
         let window = adw::ApplicationWindow::builder()
             .application(application)
             .title("Dromedary")
@@ -362,7 +362,7 @@ impl Window {
     fn key_pressed(self: &Rc<Self>, key: gdk::Key, state: gdk::ModifierType) -> glib::Propagation {
         use gdk::ModifierType as Modifier;
         artwork::poke();
-        let player = &app().player;
+        let player = &app().deck;
         let modifiers = state & (Modifier::CONTROL_MASK | Modifier::ALT_MASK | Modifier::SHIFT_MASK | Modifier::SUPER_MASK);
         let typing = self.is_typing();
         let control = modifiers == Modifier::CONTROL_MASK;

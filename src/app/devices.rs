@@ -28,7 +28,7 @@ pub struct Device {
     client: String,
     pub name: String,
     /// Only Dromedary has one.
-    id: Option<String>,
+    pub id: Option<String>,
     pub playing: bool,
     position: f64,
     pub song: Song,
@@ -125,6 +125,16 @@ impl Devices {
         !app().demo && app().config.borrow().share_with_devices && self.supported.get() != Some(false)
     }
 
+    /// The user hasn't turned it off. What goes from device to device doesn't depend on the server's version.
+    pub fn is_wanted(&self) -> bool {
+        !app().demo && app().config.borrow().share_with_devices
+    }
+
+    /// Music that was playing on `id` goes on here.
+    pub fn continued_from(&self, id: &str) {
+        self.continued_from.replace(Some(id.into()));
+    }
+
     /// Navidrome's client, if it can be used for this.
     fn server(&self) -> Option<Subsonic> {
         app().subsonic().ok().filter(|_| self.is_on() && self.supported.get() == Some(true))
@@ -147,11 +157,6 @@ impl Devices {
         self.others.borrow().clone()
     }
 
-    /// The one to offer when nothing plays here.
-    pub fn playing(&self) -> Option<Device> {
-        self.others.borrow().iter().find(|device| device.playing).cloned()
-    }
-
     /// After a setting changes. With the feature off, the others stop seeing this device at once.
     pub fn settings_changed(&'static self) {
         if !self.is_on() {
@@ -162,6 +167,7 @@ impl Devices {
         self.report_soon(true);
         self.save_soon();
         self.look();
+        app().links.restart();
     }
 
     /// Call before turning the feature off or changing the name: what the others see is under the old one.
@@ -383,6 +389,11 @@ pub fn default_name() -> String {
 fn own_name() -> String {
     let chosen = app().config.borrow().device_name.clone();
     if chosen.trim().is_empty() { default_name() } else { chosen }
+}
+
+/// Id and name.
+pub fn own() -> (String, String) {
+    (own_id(), own_name())
 }
 
 fn own_id() -> String {

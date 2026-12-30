@@ -1,0 +1,256 @@
+{
+ "about": "The connection between two devices: see docs/devices.md. Used by the tests of every app; change them all together.",
+ "handshake": {
+  "initiatorStatic": "0101010101010101010101010101010101010101010101010101010101010101",
+  "responderStatic": "0202020202020202020202020202020202020202020202020202020202020202",
+  "initiatorEphemeral": "0303030303030303030303030303030303030303030303030303030303030303",
+  "responderEphemeral": "0404040404040404040404040404040404040404040404040404040404040404",
+  "initiatorPublic": "a4e09292b651c278b9772c569f5fa9bb13d906b46ab68c9df9dc2b4409f8a209",
+  "responderPublic": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59",
+  "messages": [
+   "5dfedd3b6bd47f6fa28ee15d969d5bb0ea53774d488bdaf9df1c6e0124b3ef22",
+   "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b85e987f334561c4942a61ab2cce4d2176528515ce90a44cc982d339ea809855272e6b30c9fce9a0b714b6e088c37c322dfd8ea72cc38f71ca92003bb0bda818b",
+   "c3e615be84281bf0e2732370ffa2becd8110548e0d540bb01de64834d81268f3a121ff861cf104cca299ee7d4c0434c238e255c13ce2a65dbb57d25eed5b97b2"
+  ],
+  "hash": "ce8c7c715e9a4c074cbbbd718b73e01422d1fb865e6f5de2178bbb510aa8d74c",
+  "frames": [
+   {
+    "from": "initiator",
+    "plain": "{\"type\":\"ping\"}",
+    "sealed": "2effe8022ceff357a183137a7078699c3f48d0374a8489a630be5ec5c96e492b"
+   },
+   {
+    "from": "responder",
+    "plain": "{\"type\":\"bye\"}",
+    "sealed": "a49b17094911d1921bf17b1714ef11fc498795f2892c20cdd2e53f766d4624"
+   },
+   {
+    "from": "initiator",
+    "plain": "{\"type\":\"bye\"}",
+    "sealed": "29b995334078d5c0e68305173ea94af7dcca58680a19bf4afdf40e3adebc7a"
+   }
+  ]
+ },
+ "pairing": {
+  "first": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "second": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+  "commitment": "c9a6fce74c8f9c30cb3eb0f7793972dd2337239a5dcd8f8e10eedbe5054287db",
+  "code": "309 435"
+ },
+ "messages": [
+  {
+   "type": "hello",
+   "version": 1,
+   "id": "a1b2c3",
+   "name": "iPhone",
+   "kind": "phone",
+   "run": "17",
+   "paired": true
+  },
+  {
+   "type": "pair-request",
+   "commitment": "00"
+  },
+  {
+   "type": "pair-nonce",
+   "nonce": "01"
+  },
+  {
+   "type": "pair-reveal",
+   "nonce": "02"
+  },
+  {
+   "type": "pair-accept"
+  },
+  {
+   "type": "pair-reject"
+  },
+  {
+   "type": "ping"
+  },
+  {
+   "type": "bye"
+  },
+  {
+   "type": "state",
+   "entry": "17",
+   "item": {
+    "source": "song",
+    "id": "s1",
+    "title": "Teardrop",
+    "subtitle": "Massive Attack",
+    "album": "Mezzanine",
+    "albumId": "al1",
+    "artistId": "ar1",
+    "cover": "mf-1",
+    "duration": 330.0,
+    "starred": true
+   },
+   "playing": true,
+   "buffering": false,
+   "position": 61.5,
+   "duration": 330.0,
+   "rate": 1.0,
+   "volume": 80.0,
+   "shuffle": false,
+   "repeat": "all"
+  },
+  {
+   "type": "state",
+   "playing": false,
+   "buffering": false,
+   "position": 0.0,
+   "duration": 0.0,
+   "rate": 1.0,
+   "volume": 100.0,
+   "shuffle": false,
+   "repeat": "off"
+  },
+  {
+   "type": "queue",
+   "next": [
+    {
+     "entry": "18",
+     "item": {
+      "source": "podcast",
+      "id": "e1",
+      "title": "Episode 1",
+      "subtitle": "A podcast",
+      "podcast": "li_1",
+      "duration": 3600.0
+     }
+    },
+    {
+     "entry": "19",
+     "item": {
+      "source": "radio",
+      "id": "r1",
+      "title": "KEXP"
+     }
+    }
+   ]
+  },
+  {
+   "type": "play"
+  },
+  {
+   "type": "pause"
+  },
+  {
+   "type": "next"
+  },
+  {
+   "type": "previous"
+  },
+  {
+   "type": "seek",
+   "position": 12.5
+  },
+  {
+   "type": "rate",
+   "value": 1.5
+  },
+  {
+   "type": "volume",
+   "value": 40.0
+  },
+  {
+   "type": "shuffle",
+   "on": true
+  },
+  {
+   "type": "repeat",
+   "mode": "one"
+  },
+  {
+   "type": "jump",
+   "entry": "18"
+  },
+  {
+   "type": "remove",
+   "entry": "18"
+  },
+  {
+   "type": "move",
+   "entry": "19",
+   "to": "18"
+  },
+  {
+   "type": "add",
+   "items": [
+    {
+     "source": "song",
+     "id": "s1",
+     "title": "Teardrop",
+     "subtitle": "Massive Attack",
+     "album": "Mezzanine",
+     "albumId": "al1",
+     "artistId": "ar1",
+     "cover": "mf-1",
+     "duration": 330.0,
+     "starred": true
+    }
+   ],
+   "next": true
+  },
+  {
+   "type": "load",
+   "items": [
+    {
+     "source": "song",
+     "id": "s1",
+     "title": "Teardrop",
+     "subtitle": "Massive Attack",
+     "album": "Mezzanine",
+     "albumId": "al1",
+     "artistId": "ar1",
+     "cover": "mf-1",
+     "duration": 330.0,
+     "starred": true
+    },
+    {
+     "source": "song",
+     "id": "s1",
+     "title": "Teardrop",
+     "subtitle": "Massive Attack",
+     "album": "Mezzanine",
+     "albumId": "al1",
+     "artistId": "ar1",
+     "cover": "mf-1",
+     "duration": 330.0,
+     "starred": true
+    }
+   ],
+   "start": 1,
+   "shuffled": false,
+   "position": 61.5
+  }
+ ],
+ "tolerated": [
+  {
+   "type": "from-the-future",
+   "anything": [
+    1
+   ]
+  },
+  {
+   "type": "pause",
+   "why": "new"
+  },
+  {
+   "type": "hello",
+   "version": 2,
+   "id": "a",
+   "name": "b",
+   "kind": "fridge"
+  },
+  {
+   "type": "state",
+   "playing": true
+  },
+  {
+   "type": "load",
+   "items": []
+  }
+ ]
+}

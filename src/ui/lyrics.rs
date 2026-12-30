@@ -44,13 +44,13 @@ pub fn build() -> gtk::Widget {
         panel.load();
         panel.follow();
     }));
-    watch(&app().player, "track", &bin, glib::clone!(#[weak] panel, move |bin| {
+    watch(&app().deck, "track", &bin, glib::clone!(#[weak] panel, move |bin| {
         if bin.is_mapped() {
             panel.load();
         }
     }));
     for signal in ["position", "seeked"] {
-        watch(&app().player, signal, &bin, glib::clone!(#[weak] panel, move |bin| {
+        watch(&app().deck, signal, &bin, glib::clone!(#[weak] panel, move |bin| {
             if bin.is_mapped() {
                 panel.follow();
             }
@@ -67,7 +67,7 @@ pub fn build() -> gtk::Widget {
 
 impl Panel {
     fn load(self: &Rc<Self>) {
-        let song = app().player.current().filter(|item| item.source == Source::Song).map(|item| item.id.clone());
+        let song = app().deck.current().filter(|item| item.source == Source::Song).map(|item| item.id.clone());
         if song.is_some() && *self.song.borrow() == song {
             return;
         }
@@ -109,7 +109,7 @@ impl Panel {
                 button.add_css_class("active");
             }
             if let Some(start) = line.start {
-                button.connect_clicked(move |_| app().player.seek(start as f64 / 1000.0));
+                button.connect_clicked(move |_| app().deck.seek(start as f64 / 1000.0));
             }
             self.lines.append(&button);
         }
@@ -123,7 +123,7 @@ impl Panel {
 
     /// Highlights the line being sung and brings it to the middle.
     fn follow(&self) {
-        let position = app().player.position();
+        let position = app().deck.position();
         let active = self.starts.borrow().iter().rposition(|start| *start <= position);
         if self.starts.borrow().is_empty() || self.active.replace(active) == active {
             return;

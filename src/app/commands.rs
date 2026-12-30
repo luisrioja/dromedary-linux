@@ -4,6 +4,7 @@
 use super::{app, session, spawn};
 use crate::core::background;
 use crate::core::http::Error;
+use crate::core::i18n::trf;
 use crate::player::item::Source;
 use crate::player::queue::Repeat;
 use serde_json::json;
@@ -29,6 +30,8 @@ pub enum Command {
     Station(Option<String>),
     /// Carry on with what plays on another device.
     Continue(Option<String>),
+    /// Everything that follows is for another device, or for this one again.
+    Control(Option<String>),
     Status,
     Quit,
 }
@@ -66,6 +69,7 @@ Commands (they reach the running app, or start it in the background):
   shuffle-library           100 random songs
   station [name|id]         play a radio station (default: the last one)
   continue [device]         carry on here with what plays on another of your devices
+  control [device]          send the commands that follow to a connected device; without a name, to this computer
   open <screen>             nowplaying, home, new, downloads, radio, podcasts, library, search
   status                    what is playing, as JSON
   check-podcasts            look for new episodes, notify and exit (for the systemd timer)
@@ -120,6 +124,7 @@ impl Command {
             "shuffle-library" => Command::ShuffleLibrary,
             "station" => Command::Station((!text.is_empty()).then_some(text)),
             "continue" => Command::Continue((!text.is_empty()).then_some(text)),
+            "control" => Command::Control((!text.is_empty()).then_some(text)),
             "open" => Command::Show(Some(Screen::parse(&required()?).ok_or_else(|| format!("open: unknown screen: {text}"))?)),
             "status" => Command::Status,
             "quit" => Command::Quit,
@@ -133,7 +138,7 @@ impl Command {
 
     /// Everything but `Show`, `Status` and `Quit`, which belong to the application.
     pub fn run(self) {
-        let player = &app().player;
+        let player = &app().deck;
         let empty = player.current().is_none();
         match self {
             Command::Toggle | Command::Play | Command::Previous if empty => session::restore(0),
@@ -168,8 +173,16 @@ impl Command {
             }),
             Command::Continue(name) => spawn(async move {
                 app().wait_until_ready().await;
-                app().devices.continue_from(name).await;
+                if !app().links.continue_from(name.as_deref()) {
+                    app().devices.continue_from(name).await;
+                }
             }),
+            Command::Control(None) => app().deck.release(),
+            Command::Control(Some(name)) => {
+                if !app().links.control_named(&name) {
+                    app().toast(&trf("%@ no está conectado", &[&name]));
+                }
+            }
             Command::Show(_) | Command::Status | Command::Quit => {}
         }
     }
@@ -186,7 +199,7 @@ fn load(work: impl Future<Output = Result<(), Error>> + 'static) {
 }
 
 pub fn toggle_favorite() {
-    if let Some(item) = app().player.current().filter(|item| item.source == Source::Song) {
+    if let Some(item) = app().deck.current().filter(|item| item.source == Source::Song) {
         app().set_song_starred(item.id.clone(), !app().is_item_starred(&item));
     }
 }
@@ -233,7 +246,7 @@ pub async fn play_station(name: Option<String>) {
 }
 
 pub fn status() -> String {
-    let player = &app().player;
+    let player = &app().deck;
     let repeat = match player.repeat() {
         Repeat::Off => "off",
         Repeat::All => "all",
@@ -244,6 +257,13 @@ pub fn status() -> String {
         "volume": player.volume().round(), "position": player.position().round(), "duration": player.duration().round(),
         "up_next": player.up_next().len(),
     });
+    if let Some((_, name)) = player.target() {
+        status["device"] = json!(name);
+    }
+    let others: Vec<_> = app().links.shown().into_iter().filter(|other| other.open).map(|other| json!({ "name": other.name, "playing": other.playing, "what": other.what })).collect();
+    if !others.is_empty() {
+        status["connected"] = json!(others);
+    }
     if let Some(item) = player.current() {
         status["source"] = json!(item.source);
         status["title"] = json!(item.title);

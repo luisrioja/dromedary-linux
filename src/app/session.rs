@@ -49,17 +49,26 @@ pub fn restore(skip: usize) {
         let app = app();
         app.wait_until_ready().await;
         let Some(session) = std::fs::read(file()).ok().and_then(|data| serde_json::from_slice::<Session>(&data).ok()) else { return };
-        if session.items.first().is_some_and(|item| item.source != Source::Song) {
-            return restore_other(&session.items[0], session.position).await;
-        }
-        let items: Vec<Item> = session.items.into_iter().filter_map(with_urls).collect();
-        let start = skip.min(items.len().saturating_sub(1));
+        let start = skip.min(session.items.len().saturating_sub(1));
         app.player.set_repeat(session.repeat);
-        app.player.play(items, start, false, if start == 0 { session.position } else { 0.0 });
+        play_items(session.items, start, false, if start == 0 { session.position } else { 0.0 }).await;
     });
 }
 
-fn with_urls(mut item: Item) -> Option<Item> {
+/// Plays here items that come without addresses: saved, or from another device.
+pub async fn play_items(items: Vec<Item>, start: usize, shuffled: bool, position: f64) {
+    match items.get(start) {
+        Some(item) if item.source != Source::Song => restore_other(item, position).await,
+        Some(_) => {
+            let before = items[..start].iter().filter(|item| item.source != Source::Song).count();
+            let songs = items.into_iter().filter(|item| item.source == Source::Song).filter_map(with_urls).collect();
+            app().player.play(songs, start - before, shuffled, position);
+        }
+        None => {}
+    }
+}
+
+pub fn with_urls(mut item: Item) -> Option<Item> {
     let app = app();
     let client = app.subsonic().ok()?;
     item.stream_url = client.stream_url(&item.id, app.config.borrow().max_bit_rate)?;

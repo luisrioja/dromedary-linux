@@ -1,6 +1,6 @@
 //! Ajustes: servers, appearance, playback and general options.
 
-use super::{column, grid, icon, paragraph, row, text, window, With};
+use super::{column, grid, icon, icon_button, paragraph, row, text, window, With};
 use crate::app::{App, app, appearance, omarchy, spawn};
 use crate::core::config::{Server, Service, Theme};
 use crate::core::i18n::{self, Language, tr};
@@ -288,13 +288,12 @@ fn devices(group: &adw::PreferencesGroup) {
     let note = if supported {
         tr("Lo que suena aquí se ve en tus otros dispositivos y puedes seguir en ellos. Quien tenga cuenta en tu Navidrome verá también el nombre.")
     } else {
-        tr("Necesita una versión más reciente de Navidrome.")
+        tr("Con tu versión de Navidrome solo se ven los que están en la misma red.")
     };
     let share = adw::SwitchRow::builder()
         .title(tr("Compartir con mis otros dispositivos"))
         .subtitle(note)
-        .sensitive(supported)
-        .active(supported && app().config.borrow().share_with_devices)
+        .active(app().config.borrow().share_with_devices)
         .build();
     let name = adw::EntryRow::builder().title(tr("Nombre de este dispositivo")).show_apply_button(true).build();
     let chosen = app().config.borrow().device_name.clone();
@@ -312,6 +311,19 @@ fn devices(group: &adw::PreferencesGroup) {
     });
     group.add(&share);
     group.add(&name);
+    // Those that can control this one, and be controlled.
+    for paired in app().links.paired() {
+        let line = adw::ActionRow::builder().title(glib::markup_escape_text(&paired.name)).subtitle(tr("Puede ver y controlar lo que suena aquí")).build();
+        let forget = icon_button("dromedary-trash-symbolic", tr("Olvidar"));
+        forget.set_valign(gtk::Align::Center);
+        forget.connect_clicked(glib::clone!(#[weak] line, move |_| {
+            app().links.forget(&paired.key);
+            line.set_visible(false);
+        }));
+        line.add_suffix(&forget);
+        share.bind_property("active", &line, "visible").sync_create().build();
+        group.add(&line);
+    }
 }
 
 fn general() -> adw::PreferencesGroup {

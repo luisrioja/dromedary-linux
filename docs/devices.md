@@ -13,7 +13,7 @@ others. The decisions that are easy to get wrong have test cases in
 | Phase | What it adds | Works | State |
 |---|---|---|---|
 | 1. See and continue | What plays on the others, and a button to carry on here | Anywhere | Linux and Apple |
-| 2. Control | Play, pause, skip, volume and queue of another device | Same network | Design below |
+| 2. Control | Play, pause, skip, volume and queue of another device | Same network | In development |
 | 3. Relay | The same as 2 | Anywhere | Design below |
 
 ## Phase 1: see and continue
@@ -103,34 +103,110 @@ playing, so the music can go back and forth. Test cases: `takeover`.
 
 Other Subsonic apps don't do this: tell the user that it's still playing there.
 
-## Phase 2: control on the same network (design)
+## Phase 2: control on the same network
 
-One connection between two devices, over which either can control the other.
+One direct connection between two devices, over which either can control the other. Test cases and vectors:
+[`tests/fixtures/link.json`](../tests/fixtures/link.json).
 
-- **Discovery:** Bonjour/mDNS, service `_dromedary._tcp`, with `id`, `name` and protocol version `v` in the TXT record.
-- **Transport:** WebSocket with JSON messages. Any device can listen and any can call. Both sides must accept
-  either role: Omarchy's firewall refuses incoming connections, so there the computer has to be the one that calls.
-- **Trust:** the first time, both screens show the same short code and the user accepts. That exchange leaves a
-  key on each device, and later connections are encrypted with it and need no code. Being on the same network, or
-  knowing the Navidrome user name, is never enough. Use an existing password-authenticated key exchange and an
-  existing encrypted transport; don't invent one.
-- **Messages:** `state` (the item, position and when it was measured, playing, rate, volume, shuffle, repeat), `queue`
-  (entries with their own ids, since a song can be there twice), and orders: `play`, `pause`, `next`, `previous`,
-  `seek`, `volume`, `shuffle`, `repeat`, `jump`, `remove`, `move`, `add`, `load`. Send the state when it changes, not
-  on a timer. Ignore unknown messages and fields, so that versions can differ.
-- **Items:** `source` (`song`, `podcast`, `radio`) and ids, never URLs, which carry credentials.
-- With a connection open, "continue here" pauses the other one directly instead of waiting for it to notice.
+### Finding each other
+
+Bonjour/mDNS, service `_dromedary._tcp`, only while the feature is on. TXT record: `v` (protocol version, `1`), `id`
+(the one of phase 1), `name`, `kind` (`computer`, `phone`, `tablet` or `tv`) and `run`, which is different each time the
+device starts to listen. The port is 47533 if it's free.
+
+Everybody listens and everybody calls: whoever finds a device it has no connection with calls it, and again after 5,
+10, 20, 40 and then every 60 seconds while it's announced; a new `run` or address means that it has woken up, so it's
+called at once. Calling both ways matters: Omarchy's firewall refuses
+incoming connections, so only the call from the computer gets through. If both calls succeed, the one made by the
+device with the lower `id` stays and the other is closed. A connection from an earlier `run` of the same device is dead:
+the new one always replaces it.
+
+### The connection
+
+TCP. Each frame is a 2-byte big-endian length and that many bytes of a
+[Noise](https://noiseprotocol.org/noise.html) message, `Noise_XX_25519_ChaChaPoly_SHA256`, with `dromedary/1` as the
+prologue and empty handshake payloads. The caller is the initiator. Each device has one static key, made once and
+kept where the system keeps secrets; it never leaves the device.
+
+After the handshake, each frame decrypts to one byte, `1` if the message ends in this frame and `0` if it goes on in
+the next, followed by a piece of at most 16 KiB of a JSON object in UTF-8. A message can't exceed 1 MiB.
+
+Plain TCP, and not WebSocket, because Noise already does what TLS would and there is no browser to please.
+
+### Trust
+
+Being on the same network, or knowing the Navidrome account, is never enough. Both send `hello` first:
+
+    {"type":"hello","version":1,"id":"a1b2c3","name":"iPhone","kind":"phone","run":"1798…","paired":true}
+
+`paired` says whether the sender already trusts the static key it's talking to. If both do, the connection is open.
+Otherwise nothing but the pairing messages is accepted, and the list of devices offers to connect:
+
+1. The device where the user asks sends `pair-request` with `commitment`: the hexadecimal SHA-256 of
+   `dromedary-pair` followed by a random nonce of 32 bytes.
+2. The other answers with `pair-nonce` and its own random `nonce`, in hexadecimal.
+3. The first sends `pair-reveal` with its `nonce`. The other checks it against the commitment, and hangs up if it differs.
+4. Both work out the same code: SHA-256 of `dromedary-code`, the Noise handshake hash, the first device's nonce and the
+   second's; the first four bytes, big-endian, modulo 1 000 000; shown as `012 345`.
+5. Both show it and ask whether the other screen shows the same. Each sends `pair-accept` when the user says yes. With
+   both, each keeps the static key of the other, and the connection is open. `pair-reject` drops the request.
+   A device whose app isn't on screen rejects on its own. If both ask at once, the one with the lower `id` is the first.
+
+This is the numeric comparison of Bluetooth. The commitment is what keeps someone in the middle from trying keys until
+the codes agree: they get one guess in a million, in front of the user. Don't shorten it. From then on the static keys
+prove who is who, and no code is needed. Forgetting a device in the settings removes its key.
+
+### What they say
+
+When it opens, and then whenever something changes, each sends its own `state`, and `queue` if it changed:
+
+    {"type":"state","entry":"17","item":{…},"playing":true,"buffering":false,"position":61.2,"duration":215,
+     "rate":1,"volume":80,"shuffle":false,"repeat":"off"}
+    {"type":"queue","next":[{"entry":"18","item":{…}}]}
+
+- `position` is the one at the moment of sending; whoever receives it moves it on. `repeat` is `off`, `all` or `one`.
+- `entry` names a place in the queue, since a song can be there twice. It only means something to its owner.
+- `next` is what comes after the current item, up to 200 entries.
+- Without anything loaded, `item` is missing.
+- `item` has `source` (`song`, `podcast` or `radio`), `id` and `title`, and if known `subtitle`, `album`, `albumId`,
+  `artistId`, `cover` (Navidrome's), `podcast` (the Audiobookshelf library item of an episode), `duration` and `starred`.
+  Ids as the server gives them, and **never URLs, which carry credentials**: each device makes its own.
+
+Orders, for the device that receives them:
+
+| Order | Fields |
+|---|---|
+| `play`, `pause`, `next`, `previous` | |
+| `seek` | `position` |
+| `rate`, `volume` | `value` (volume, 0 to 100, is the app's own, not the system's) |
+| `shuffle` | `on` |
+| `repeat` | `mode` |
+| `jump`, `remove` | `entry` |
+| `move` | `entry`, `to`: the entry whose place it takes |
+| `add` | `items`, `next`: `true` to play them next, `false` for the end of the queue |
+| `load` | `items`, `start` (index), `shuffled`, `position`: replaces the queue and plays |
+
+Nothing is answered: the next `state` shows the result. Ignore messages and fields you don't know, so that versions can
+differ. Send `state` at least every 10 seconds (`ping` before the connection is open), and drop a connection that has
+been silent for 25: that device has gone to sleep. `bye` announces that one is about to.
+
+### In the interface
+
+Choosing a device makes the whole player show it and control it, with a way back in sight. With a connection open:
+
+- "Continue here" takes the item, the queue and the position from the connection, so it also works with podcasts and
+  radio, and then sends `pause`.
+- What plays here can be sent there, with `load`, and is paused here.
+- The device is listed for as long as the connection lasts, whatever phase 1 says about it.
 
 What each system allows:
 
 | | Can be controlled | Can control |
 |---|---|---|
-| iPhone, iPad | While it plays, or with the app on screen. iOS suspends it a little after pausing: it leaves the list | With the app on screen |
+| iPhone, iPad | While it plays, or with the app on screen. iOS suspends it a little after pausing: before that, it says `bye` | With the app on screen |
 | Mac, Linux | While the app is open | Always |
 | Apple TV, Android TV | With the app on screen, which is the usual | Always |
 | Android | While it plays, with a media session service | Always |
-
-First thing to check, on a real iPhone: that the connection survives with the screen locked while music plays.
 
 ## Phase 3: control from anywhere (design)
 
