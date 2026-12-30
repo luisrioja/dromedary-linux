@@ -16,8 +16,9 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::net::SocketAddr;
 use std::time::Duration;
 
-/// How much of the queue the others see.
-const NEXT: usize = 200;
+/// How much of the queue the others get, before and after the current item.
+const PREVIOUS: usize = 50;
+const NEXT: usize = 500;
 const KEEP_ALIVE: Duration = Duration::from_secs(8);
 
 struct Hello {
@@ -49,6 +50,7 @@ struct Peer {
     closing: bool,
     state: State,
     next: Vec<Queued>,
+    previous: Vec<WireItem>,
 }
 
 struct Found {
@@ -242,22 +244,28 @@ impl Links {
         let Some(item) = peer.state.item.clone() else { return };
         let position = app().deck.target().filter(|(id, _)| peer.hello.as_ref().is_some_and(|hello| hello.id == *id)).map(|_| app().deck.position());
         let position = position.unwrap_or(peer.state.position);
-        let items = std::iter::once(item).chain(peer.next.iter().map(|queued| queued.item.clone())).map(WireItem::into_item).collect();
+        let after = std::iter::once(item).chain(peer.next.iter().map(|queued| queued.item.clone()));
+        let items = peer.previous.iter().cloned().chain(after).map(WireItem::into_item).collect();
+        let (start, repeat) = (peer.previous.len(), peer.state.repeat);
         if let Some(hello) = &peer.hello {
             app().devices.continued_from(&hello.id);
         }
         drop(peers);
         app().deck.release();
         self.send(conn, Message::Pause);
-        spawn(session::play_items(items, 0, false, position));
+        app().player.set_repeat(repeat);
+        spawn(session::play_items(items, start, false, position));
     }
 
     /// Sends there what plays here, and goes on controlling it.
     pub fn send_there(&'static self, conn: Conn) {
-        let Some(session) = app().player.session() else { return };
-        let items = session.items.iter().map(WireItem::from).collect();
-        self.send(conn, Message::Load { items, start: 0, shuffled: false, position: session.position });
-        app().player.pause();
+        let player = &app().player;
+        let Some((entries, start)) = player.entries_around(PREVIOUS, NEXT) else { return };
+        let items = entries.iter().map(|entry| WireItem::from(&*entry.item)).collect();
+        let position = if entries[start].item.is_live() { 0.0 } else { player.position() };
+        self.send(conn, Message::Load { items, start, shuffled: false, position });
+        self.send(conn, Message::Repeat { mode: player.repeat() });
+        player.pause();
         self.control(conn);
     }
 
@@ -352,7 +360,7 @@ impl Links {
                 if let Some(entry) = self.found.borrow_mut().get_mut(dialed.as_deref().unwrap_or_default()) {
                     entry.calling = false;
                 }
-                self.peers.borrow_mut().insert(conn, Peer { key, handshake, dialed, hello: None, pairing: None, open: false, closing: false, state: State::default(), next: Vec::new() });
+                self.peers.borrow_mut().insert(conn, Peer { key, handshake, dialed, hello: None, pairing: None, open: false, closing: false, state: State::default(), next: Vec::new(), previous: Vec::new() });
                 self.send(conn, hello);
                 self.keep_alive();
             }
@@ -463,11 +471,12 @@ impl Links {
                     self.changed();
                 }
             }
-            Message::Queue { entries } if open => {
+            Message::Queue { entries, previous } if open => {
                 let controlled = {
                     let mut peers = self.peers.borrow_mut();
                     let Some(peer) = peers.get_mut(&conn) else { return };
                     peer.next = entries.clone();
+                    peer.previous = previous;
                     app().deck.target().map(|(id, _)| id) == peer.hello.as_ref().map(|hello| hello.id.clone())
                 };
                 if controlled {
@@ -663,8 +672,10 @@ fn own_state() -> Message {
 }
 
 fn own_queue() -> Message {
-    let entries = app().player.up_next().iter().take(NEXT).map(|entry| Queued { entry: entry.uid.to_string(), item: WireItem::from(&*entry.item) }).collect();
-    Message::Queue { entries }
+    let Some((all, current)) = app().player.entries_around(PREVIOUS, NEXT) else { return Message::Queue { entries: Vec::new(), previous: Vec::new() } };
+    let previous = all[..current].iter().map(|entry| WireItem::from(&*entry.item)).collect();
+    let entries = all[current + 1..].iter().map(|entry| Queued { entry: entry.uid.to_string(), item: WireItem::from(&*entry.item) }).collect();
+    Message::Queue { entries, previous }
 }
 
 /// The addresses that an item from another device has in this one.

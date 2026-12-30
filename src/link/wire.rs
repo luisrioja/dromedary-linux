@@ -31,7 +31,7 @@ pub enum Message {
     Ping,
     Bye,
     State(State),
-    Queue { entries: Vec<Queued> },
+    Queue { entries: Vec<Queued>, #[serde(default, skip_serializing_if = "Vec::is_empty")] previous: Vec<WireItem> },
     Play,
     Pause,
     Next,

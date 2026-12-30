@@ -66,6 +66,7 @@ pub struct Devices {
     /// The position isn't where the last report said it would be.
     jumped: Cell<bool>,
     buffering: Cell<bool>,
+    playing: Cell<bool>,
     report: RefCell<Option<glib::SourceId>>,
     save: RefCell<Option<glib::SourceId>>,
     refresh: RefCell<Option<glib::SourceId>>,
@@ -110,6 +111,11 @@ pub fn start(app: &'static App) {
         // While it waited for data, the position stayed behind what the server supposes.
         let buffering = super::app().player.is_buffering();
         devices.report_soon(devices.buffering.replace(buffering) && !buffering);
+        // The account's queue may be that of the device that carried on in the meantime.
+        let playing = super::app().player.is_playing();
+        if !devices.playing.replace(playing) && playing {
+            devices.save_soon();
+        }
         // The first song may start before the server has been asked.
         if devices.supported.get().is_none() { devices.look() } else { devices.schedule() }
     });
@@ -343,12 +349,26 @@ impl Devices {
 
     pub async fn continue_here(&'static self, device: Device) {
         let Some(server) = self.server() else { return };
-        let user = server.username().to_owned();
-        let (entries, queue) = background(async move { tokio::join!(server.now_playing(), server.play_queue()) }).await;
-        // The position is only good fresh.
-        let fresh = others(entries.unwrap_or_default(), &user, &own_id()).into_iter().find(|other| other.client == device.client);
-        let device = fresh.unwrap_or(device);
-        let (songs, start) = to_continue(&device, queue.unwrap_or_default());
+        let mut device = device;
+        let mut found = None;
+        // Its queue may be about to be saved. Without it, that of another device may do, or else only the song goes on.
+        for wait in [0, 2500] {
+            if wait > 0 {
+                glib::timeout_future(Duration::from_millis(wait)).await;
+            }
+            let (server, user) = (server.clone(), server.username().to_owned());
+            let (entries, queue) = background(async move { tokio::join!(server.now_playing(), server.play_queue()) }).await;
+            // The position is only good fresh.
+            let fresh = others(entries.unwrap_or_default(), &user, &own_id()).into_iter().find(|other| other.client == device.client);
+            device = fresh.unwrap_or(device);
+            let queue = queue.unwrap_or_default();
+            let is_fresh = queue.changed_by == device.client && queue.songs.get(queue.current_index).is_some_and(|song| song.id == device.song.id);
+            found = to_continue(&device, queue);
+            if is_fresh || device.id.is_none() || !device.playing {
+                break;
+            }
+        }
+        let (songs, start) = found.unwrap_or_else(|| (vec![device.song.clone()], 0));
         self.continued_from.replace(device.id.clone());
         app().play_from(&songs, start, device.position);
         if device.playing {
@@ -457,17 +477,13 @@ fn taken_over_by<'a>(song: &str, position: f64, continued_from: Option<&str>, ot
 }
 
 /// The queue of a device and where it is in it.
-fn to_continue(device: &Device, queue: PlayQueue) -> (Vec<Song>, usize) {
+fn to_continue(device: &Device, queue: PlayQueue) -> Option<(Vec<Song>, usize)> {
     let is_current = |song: &Song| song.id == device.song.id;
-    let found = (queue.changed_by == device.client).then(|| {
-        // Saved a little after the song changes, so it can be behind.
-        let from = queue.current_index.min(queue.songs.len());
-        queue.songs[from..].iter().position(is_current).map(|index| from + index).or_else(|| queue.songs.iter().position(is_current))
-    });
-    match found.flatten() {
-        Some(index) => (queue.songs, index),
-        None => (vec![device.song.clone()], 0),
-    }
+    // Saved a little after the song changes, so it can be behind.
+    let from = queue.current_index.min(queue.songs.len());
+    let ahead = queue.songs[from..].iter().position(is_current).map(|index| from + index);
+    let index = ahead.or_else(|| queue.songs.iter().position(is_current))?;
+    Some((queue.songs, index))
 }
 
 impl Player {
@@ -585,7 +601,8 @@ mod tests {
     fn continues_with_the_queue_of_the_device() {
         for case in cases().r#continue {
             let queue = PlayQueue { current_index: case.queue.current_index, changed_by: case.queue.changed_by, songs: case.queue.songs.iter().map(|id| song(id)).collect() };
-            let (songs, start) = to_continue(&device(&case.client, None, &case.song, 0.0, true), queue);
+            let device = device(&case.client, None, &case.song, 0.0, true);
+            let (songs, start) = to_continue(&device, queue).unwrap_or_else(|| (vec![device.song.clone()], 0));
             assert_eq!((songs.into_iter().map(|song| song.id).collect::<Vec<_>>(), start), (case.plays, case.start), "{}", case.why);
         }
     }

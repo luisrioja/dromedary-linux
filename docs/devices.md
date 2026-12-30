@@ -63,8 +63,8 @@ continue. Both arrive with phase 2.
 ### Saving the queue
 
 `savePlayQueueByIndex` as a form POST (a long queue doesn't fit in a URL): the current song, up to 50 before it
-and up to 500 after it, in playing order. Two seconds after the song or the queue changes, and **only while
-playing**. Navidrome keeps one queue per account, so a device that has just been paused must not overwrite the
+and up to 500 after it, in playing order. Two seconds after the song or the queue changes **or the music goes on after
+a pause**, since another device may have saved its own in the meantime, and **only while playing**. Navidrome keeps one queue per account, so a device that has just been paused must not overwrite the
 queue of the one that carries on.
 
 ### Seeing the others
@@ -83,9 +83,13 @@ device is asleep. Test cases: `others`. How often to look:
 ### Continue here
 
 1. Ask again for `getNowPlaying` and `getPlayQueueByIndex`: the position is only good fresh.
-2. If `changedBy` is the device and its queue has the song, play the queue from there. The queue can be a song
-   behind, so look for the song from `currentIndex` onwards, and then from the start. If not, play just the song.
-3. Start at `positionMs`, and remember the device's `id` as the one it was continued from.
+2. If `changedBy` is the device and the song at `currentIndex` is the one it plays, play the queue from there.
+3. If not, and it's a Dromedary that plays, its queue is probably about to be saved: do both steps again after 2.5 seconds.
+   The queue can be a song behind, so look for the song from `currentIndex` onwards, and then from the start.
+   This time any queue that has the song will do, **whoever saved it**: with a single queue per account, it's often the
+   same list, saved by the device that carried on before. Only as a last resort, play just the song. Losing the rest of
+   the list is the worst that can happen here, and it spreads: a list of one song becomes the account's queue.
+4. Start at `positionMs`, and remember the device's `id` as the one it was continued from.
 
 Test cases: `continue`.
 
@@ -162,11 +166,11 @@ When it opens, and then whenever something changes, each sends its own `state`, 
 
     {"type":"state","entry":"17","item":{…},"playing":true,"buffering":false,"position":61.2,"duration":215,
      "rate":1,"volume":80,"shuffle":false,"repeat":"off"}
-    {"type":"queue","entries":[{"entry":"18","item":{…}}]}
+    {"type":"queue","entries":[{"entry":"18","item":{…}}],"previous":[{…}]}
 
 - `position` is the one at the moment of sending; whoever receives it moves it on. `repeat` is `off`, `all` or `one`.
 - `entry` names a place in the queue, since a song can be there twice. It only means something to its owner.
-- `entries` is what comes after the current item, up to 200 entries.
+- `entries` is what comes after the current item, up to 500, and `previous` the items before it, in order, up to 50.
 - Without anything loaded, `item` is missing.
 - `item` has `source` (`song`, `podcast` or `radio`), `id` and `title`, and if known `subtitle`, `album`, `albumId`,
   `artistId`, `cover` (Navidrome's), `podcast` (the Audiobookshelf library item of an episode), `duration` and `starred`.
@@ -194,9 +198,9 @@ been silent for 25: that device has gone to sleep. `bye` announces that one is a
 
 Choosing a device makes the whole player show it and control it, with a way back in sight. With a connection open:
 
-- "Continue here" takes the item, the queue and the position from the connection, so it also works with podcasts and
-  radio, and then sends `pause`.
-- What plays here can be sent there, with `load`, and is paused here.
+- "Continue here" takes the item, the whole queue (also `previous`), the position and `repeat` from the connection, so it
+  also works with podcasts and radio, and then sends `pause`.
+- What plays here can be sent there, with `load` and then `repeat`, and is paused here. Send the previous items too.
 - The device is listed for as long as the connection lasts, whatever phase 1 says about it.
 
 Checked on an iPhone 14 with iOS 27: with the screen locked and music playing, the connection stays open and orders from a

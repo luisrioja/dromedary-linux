@@ -128,7 +128,25 @@
       "title": "KEXP"
      }
     }
+   ],
+   "previous": [
+    {
+     "source": "song",
+     "id": "s1",
+     "title": "Teardrop",
+     "subtitle": "Massive Attack",
+     "album": "Mezzanine",
+     "albumId": "al1",
+     "artistId": "ar1",
+     "cover": "mf-1",
+     "duration": 330.0,
+     "starred": true
+    }
    ]
+  },
+  {
+   "type": "queue",
+   "entries": []
   },
   {
    "type": "play"
