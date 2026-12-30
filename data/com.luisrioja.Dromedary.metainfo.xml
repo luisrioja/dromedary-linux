@@ -35,5 +35,13 @@
     <screenshot><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/player.png</image></screenshot>
     <screenshot><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/library.png</image></screenshot>
   </screenshots>
-  <releases><release version="1.0.0" date="2026-12-26"/></releases>
+  <releases>
+    <release version="1.1.0" date="2026-12-30">
+      <description>
+        <p>See what plays on your other devices, and continue it here at the same second. The other one pauses by itself.</p>
+        <p>Asking for the status while the app opens no longer keeps it from opening.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-26"/>
+  </releases>
 </component>

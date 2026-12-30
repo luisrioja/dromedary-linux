@@ -65,6 +65,7 @@ pub struct Devices {
     unannounced: RefCell<Option<String>>,
     /// The position isn't where the last report said it would be.
     jumped: Cell<bool>,
+    buffering: Cell<bool>,
     report: RefCell<Option<glib::SourceId>>,
     save: RefCell<Option<glib::SourceId>>,
     refresh: RefCell<Option<glib::SourceId>>,
@@ -106,7 +107,9 @@ pub fn start(app: &'static App) {
     watch("seeked", |devices| devices.report_soon(true));
     watch("queue", Devices::save_soon);
     watch("state", |devices| {
-        devices.report_soon(false);
+        // While it waited for data, the position stayed behind what the server supposes.
+        let buffering = super::app().player.is_buffering();
+        devices.report_soon(devices.buffering.replace(buffering) && !buffering);
         // The first song may start before the server has been asked.
         if devices.supported.get().is_none() { devices.look() } else { devices.schedule() }
     });
@@ -249,14 +252,15 @@ impl Devices {
     fn interval(&self) -> Option<Duration> {
         let player = &app().player;
         let plays_song = player.is_playing() && player.current().is_some_and(|item| item.source == Source::Song);
+        let metered = gio::NetworkMonitor::default().is_network_metered();
         let seconds = if !self.is_on() || app().subsonic().is_err() {
             return None;
         } else if self.lists.get() > 0 {
             4
-        } else if plays_song {
-            if gio::NetworkMonitor::default().is_network_metered() { 60 } else { 10 }
         } else if ui::window::is_on_screen() {
-            15
+            if metered { 15 } else { 6 }
+        } else if plays_song {
+            if metered { 60 } else { 10 }
         } else {
             return None;
         };

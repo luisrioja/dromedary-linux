@@ -50,7 +50,7 @@ count plays themselves) and `state`:
 
 | When | `state` |
 |---|---|
-| A song starts, resumes, jumps or changes speed | `playing` |
+| A song starts, resumes, jumps, changes speed or goes on after waiting for data | `playing` |
 | Paused | `paused` |
 | Stopped, queue finished, app closed, or something that isn't a song starts | `stopped` |
 
@@ -73,12 +73,12 @@ queue of the one that carries on.
 plays goes first. Navidrome keeps paused entries for a long time, so leave out those with `minutesAgo` over 30: that
 device is asleep. Test cases: `others`. How often to look:
 
-| Situation | Every |
-|---|---|
-| The list of devices is open | 4 s |
-| A song plays here | 10 s, or 60 s on a metered connection |
-| The app is on screen | 15 s |
-| Otherwise | Never |
+| Situation | Every | On a metered connection |
+|---|---|---|
+| The list of devices is open | 4 s | 4 s |
+| The app is on screen | 6 s | 15 s |
+| A song plays here, in the background | 10 s | 60 s |
+| Otherwise | Never | Never |
 
 ### Continue here
 
