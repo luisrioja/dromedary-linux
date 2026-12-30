@@ -152,6 +152,14 @@ impl Player {
     pub fn up_next(&self) -> Vec<Entry> {
         self.imp().queue.borrow().up_next().to_vec()
     }
+    /// The queue around the current entry, and its place in it.
+    pub fn entries_around(&self, before: usize, after: usize) -> Option<(Vec<Entry>, usize)> {
+        self.imp().queue.borrow().around(before, after)
+    }
+    /// The last item finished and nothing followed it.
+    pub fn has_ended(&self) -> bool {
+        self.imp().ended.get()
+    }
     pub fn is_playing(&self) -> bool {
         self.imp().playing.get()
     }

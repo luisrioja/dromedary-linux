@@ -11,6 +11,7 @@
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-check-symbolic.svg">icons/dromedary-check-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-clock-symbolic.svg">icons/dromedary-clock-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-close-down-symbolic.svg">icons/dromedary-close-down-symbolic.svg</file>
+    <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-devices-symbolic.svg">icons/dromedary-devices-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-down-symbolic.svg">icons/dromedary-down-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-download-symbolic.svg">icons/dromedary-download-symbolic.svg</file>
     <file preprocess="xml-stripblanks" alias="icons/scalable/actions/dromedary-filter-symbolic.svg">icons/dromedary-filter-symbolic.svg</file>

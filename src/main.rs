@@ -91,6 +91,7 @@ fn main() -> ExitCode {
         glib::ExitCode::SUCCESS
     }));
     application.connect_shutdown(move |_| {
+        app().devices.leave();
         app().player.stop();
         if demo {
             core::config::remove_demo_paths();

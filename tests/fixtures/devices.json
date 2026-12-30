@@ -1,0 +1,39 @@
+{
+  "names": [
+    {"client": "Dromedary: iPhone #a1b2c3", "name": "iPhone", "id": "a1b2c3"},
+    {"client": "Dromedary: Sala #2 #00ff00", "name": "Sala #2", "id": "00ff00"},
+    {"client": "Dromedary: ThinkPad de la cocina #0f0f0f", "name": "ThinkPad de la cocina", "id": "0f0f0f"},
+    {"client": "Feishin", "name": "Feishin", "id": null},
+    {"client": "Dromedary", "name": "Dromedary", "id": null},
+    {"client": "Dromedary: iPhone #A1B2C3", "name": "Dromedary: iPhone #A1B2C3", "id": null},
+    {"client": "Dromedary: iPhone #a1b2", "name": "Dromedary: iPhone #a1b2", "id": null},
+    {"client": "Dromedary:  #a1b2c3", "name": "Dromedary:  #a1b2c3", "id": null}
+  ],
+  "others": [
+    {"why": "Of the account, once each, without this one, and what plays goes first", "username": "luis", "id": "aaaaaa", "entries": [{"username": "luis", "playerName": "Feishin", "state": "paused", "minutesAgo": 0}, {"username": "luis", "playerName": "Dromedary: Mac #aaaaaa", "state": "playing", "minutesAgo": 0}, {"username": "Luis", "playerName": "Dromedary: iPhone #bbbbbb", "state": "playing", "minutesAgo": 0}, {"username": "luis", "playerName": "Dromedary: iPhone #bbbbbb", "state": "paused", "minutesAgo": 0}, {"username": "ana", "playerName": "Dromedary: iPhone #cccccc", "state": "playing", "minutesAgo": 0}], "shows": [["iPhone", true], ["Feishin", false]]},
+    {"why": "Known by its id after a rename", "username": "luis", "id": "aaaaaa", "entries": [{"username": "luis", "playerName": "Dromedary: Nombre antiguo #aaaaaa", "state": "playing", "minutesAgo": 0}], "shows": []},
+    {"why": "Paused for half an hour is still there; for longer, it's asleep", "username": "luis", "id": "aaaaaa", "entries": [{"username": "luis", "playerName": "Dromedary: iPad #bbbbbb", "state": "paused", "minutesAgo": 30}, {"username": "luis", "playerName": "Dromedary: iPhone #cccccc", "state": "paused", "minutesAgo": 31}], "shows": [["iPad", false]]},
+    {"why": "A long song that plays since long ago", "username": "luis", "id": "aaaaaa", "entries": [{"username": "luis", "playerName": "Dromedary: iPhone #bbbbbb", "state": "playing", "minutesAgo": 90}], "shows": [["iPhone", true]]}
+  ],
+  "takeover": [
+    {"why": "The other one carried on from here", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": "bbbbbb", "song": "s1", "position": 58.5, "playing": true}], "pauseFor": "bbbbbb"},
+    {"why": "This one carried on from the other, which hasn't noticed yet", "song": "s1", "position": 60, "continuedFrom": "bbbbbb", "others": [{"id": "bbbbbb", "song": "s1", "position": 61, "playing": true}], "pauseFor": null},
+    {"why": "Continued from one device, and later by a third", "song": "s1", "position": 60, "continuedFrom": "bbbbbb", "others": [{"id": "bbbbbb", "song": "s1", "position": 61, "playing": true}, {"id": "cccccc", "song": "s1", "position": 60, "playing": true}], "pauseFor": "cccccc"},
+    {"why": "Another song: two people sharing an account", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": "bbbbbb", "song": "s2", "position": 60, "playing": true}], "pauseFor": null},
+    {"why": "The same song at another point", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": "bbbbbb", "song": "s1", "position": 10, "playing": true}], "pauseFor": null},
+    {"why": "Five seconds is still the same point", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": "bbbbbb", "song": "s1", "position": 55, "playing": true}], "pauseFor": "bbbbbb"},
+    {"why": "The other one is paused", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": "bbbbbb", "song": "s1", "position": 60, "playing": false}], "pauseFor": null},
+    {"why": "Another app may be there by chance", "song": "s1", "position": 60, "continuedFrom": null, "others": [{"id": null, "song": "s1", "position": 60, "playing": true}], "pauseFor": null},
+    {"why": "Nobody else", "song": "s1", "position": 60, "continuedFrom": null, "others": [], "pauseFor": null}
+  ],
+  "continue": [
+    {"why": "Its queue, at the song it says", "client": "Dromedary: iPhone #a1b2c3", "song": "b", "queue": {"changedBy": "Dromedary: iPhone #a1b2c3", "currentIndex": 1, "songs": ["a", "b", "c"]}, "plays": ["a", "b", "c"], "start": 1},
+    {"why": "The queue is a song behind", "client": "Dromedary: iPhone #a1b2c3", "song": "c", "queue": {"changedBy": "Dromedary: iPhone #a1b2c3", "currentIndex": 1, "songs": ["a", "b", "c"]}, "plays": ["a", "b", "c"], "start": 2},
+    {"why": "A repeated song: the copy it has reached, not the first", "client": "Dromedary: iPhone #a1b2c3", "song": "a", "queue": {"changedBy": "Dromedary: iPhone #a1b2c3", "currentIndex": 2, "songs": ["a", "b", "a", "c"]}, "plays": ["a", "b", "a", "c"], "start": 2},
+    {"why": "It went back to an earlier song", "client": "Dromedary: iPhone #a1b2c3", "song": "a", "queue": {"changedBy": "Dromedary: iPhone #a1b2c3", "currentIndex": 2, "songs": ["a", "b", "c"]}, "plays": ["a", "b", "c"], "start": 0},
+    {"why": "The queue is another device's", "client": "Dromedary: iPhone #a1b2c3", "song": "b", "queue": {"changedBy": "Dromedary: Mac #ffffff", "currentIndex": 1, "songs": ["a", "b", "c"]}, "plays": ["b"], "start": 0},
+    {"why": "The song isn't in its queue", "client": "Dromedary: iPhone #a1b2c3", "song": "x", "queue": {"changedBy": "Dromedary: iPhone #a1b2c3", "currentIndex": 0, "songs": ["a", "b"]}, "plays": ["x"], "start": 0},
+    {"why": "No queue saved", "client": "Feishin", "song": "b", "queue": {"changedBy": "", "currentIndex": 0, "songs": []}, "plays": ["b"], "start": 0},
+    {"why": "Another app that saves its queue", "client": "Feishin", "song": "b", "queue": {"changedBy": "Feishin", "currentIndex": 0, "songs": ["b", "c"]}, "plays": ["b", "c"], "start": 0}
+  ]
+}

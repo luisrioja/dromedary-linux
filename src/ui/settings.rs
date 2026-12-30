@@ -279,7 +279,39 @@ fn playback() -> adw::PreferencesGroup {
         .build();
     keep.connect_active_notify(|row| app().update_config(|config| config.keep_playing_on_close = row.is_active()));
     group.add(&keep);
+    devices(&group);
     group
+}
+
+fn devices(group: &adw::PreferencesGroup) {
+    let supported = app().devices.is_supported();
+    let note = if supported {
+        tr("Lo que suena aquí se ve en tus otros dispositivos y puedes seguir en ellos. Quien tenga cuenta en tu Navidrome verá también el nombre.")
+    } else {
+        tr("Necesita una versión más reciente de Navidrome.")
+    };
+    let share = adw::SwitchRow::builder()
+        .title(tr("Compartir con mis otros dispositivos"))
+        .subtitle(note)
+        .sensitive(supported)
+        .active(supported && app().config.borrow().share_with_devices)
+        .build();
+    let name = adw::EntryRow::builder().title(tr("Nombre de este dispositivo")).show_apply_button(true).build();
+    let chosen = app().config.borrow().device_name.clone();
+    name.set_text(&if chosen.is_empty() { crate::app::devices::default_name() } else { chosen });
+    share.bind_property("active", &name, "visible").sync_create().build();
+    share.connect_active_notify(|row| {
+        app().devices.retire();
+        app().update_config(|config| config.share_with_devices = row.is_active());
+        app().devices.settings_changed();
+    });
+    name.connect_apply(|row| {
+        app().devices.retire();
+        app().update_config(|config| config.device_name = row.text().trim().into());
+        app().devices.settings_changed();
+    });
+    group.add(&share);
+    group.add(&name);
 }
 
 fn general() -> adw::PreferencesGroup {

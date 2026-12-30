@@ -2,6 +2,7 @@
 
 pub mod appearance;
 pub mod commands;
+pub mod devices;
 pub mod downloads;
 pub mod omarchy;
 pub mod podcasts;
@@ -16,6 +17,7 @@ use crate::core::i18n::tr;
 use crate::core::{background, secrets};
 use crate::player::item::{Item, Source};
 use crate::player::{Player, Progress};
+use devices::Devices;
 use downloads::Downloads;
 use gtk::glib;
 use gtk::glib::prelude::*;
@@ -43,7 +45,7 @@ mod imp {
         fn signals() -> &'static [Signal] {
             static SIGNALS: OnceLock<Vec<Signal>> = OnceLock::new();
             SIGNALS.get_or_init(|| {
-                let plain = ["servers", "pins", "stars", "notifications", "reload"].map(|name| Signal::builder(name).build());
+                let plain = ["servers", "pins", "stars", "notifications", "reload", "devices"].map(|name| Signal::builder(name).build());
                 let text = Signal::builder("toast").param_types([String::static_type()]).build();
                 plain.into_iter().chain([text]).collect()
             })
@@ -61,6 +63,7 @@ pub struct App {
     pub state: RefCell<State>,
     pub player: Player,
     pub downloads: Downloads,
+    pub devices: Devices,
     pub bus: Bus,
     pub demo: bool,
     subsonic: RefCell<Option<Subsonic>>,
@@ -96,6 +99,7 @@ impl App {
             player: Player::new(state.volume, &state.audio_device),
             state: RefCell::new(state),
             downloads: Downloads::load(),
+            devices: Devices::default(),
             bus: glib::Object::new(),
             demo,
             subsonic: RefCell::default(),
@@ -117,6 +121,7 @@ impl App {
             None
         });
         session::keep_saved(this);
+        devices::start(this);
         this
     }
 
@@ -237,6 +242,10 @@ impl App {
         self.player.play(self.items(songs), start, shuffled, 0.0);
     }
 
+    pub fn play_from(&self, songs: &[Song], start: usize, position: f64) {
+        self.player.play(self.items(songs), start, false, position);
+    }
+
     pub fn play_next<'a>(&self, songs: impl IntoIterator<Item = &'a Song>) {
         self.player.play_next(self.items(songs));
     }
@@ -296,15 +305,14 @@ impl App {
 
     fn handle_progress(&self, item: &Item, progress: Progress) {
         match item.source {
-            Source::Song => {
-                let submission = match progress {
-                    Progress::Started => false,
-                    Progress::Scrobble => true,
-                    Progress::Position(_) | Progress::Finished => return,
-                };
-                let (Ok(client), id) = (self.subsonic(), item.id.clone()) else { return };
-                crate::core::RUNTIME.spawn(async move { client.scrobble(&id, submission).await });
-            }
+            Source::Song => match progress {
+                Progress::Started => self.devices.announce(&item.id),
+                Progress::Scrobble => {
+                    let (Ok(client), id, name) = (self.subsonic(), item.id.clone(), self.devices.client_name()) else { return };
+                    devices::in_order(async move { client.scrobble(&name, &id, true).await });
+                }
+                Progress::Position(_) | Progress::Finished => {}
+            },
             Source::Podcast => {
                 let duration = if self.player.duration() > 0.0 { self.player.duration() } else { item.duration.unwrap_or(0.0) };
                 let (position, finished) = match progress {

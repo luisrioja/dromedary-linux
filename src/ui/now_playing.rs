@@ -3,9 +3,9 @@
 use super::artwork::{self, Artwork, Shape};
 use super::list::{List, MediaRow, scrolled};
 use super::{cards, column, icon, icon_button, lyrics, menu, row, text, watch, window, With};
-use crate::app::app;
+use crate::app::{app, spawn};
 use crate::core::format::playback_time;
-use crate::core::i18n::tr;
+use crate::core::i18n::{tr, trf};
 use crate::player::queue::{Entry, Repeat};
 use adw::prelude::*;
 use adw::subclass::prelude::*;
@@ -398,9 +398,51 @@ fn show_output(button: &gtk::Button) {
         });
         content.append(&check);
     }
+    let elsewhere = other_devices();
+    content.append(&elsewhere);
     content.add_css_class("filter-content");
     let popover = gtk::Popover::builder().child(&content).width_request(300).position(gtk::PositionType::Top).build();
     menu::present(&popover, button, None);
+}
+
+/// What plays on the user's other devices. Choosing one carries on with it here.
+fn other_devices() -> gtk::Box {
+    let content = column(2);
+    let show = |content: &gtk::Box| {
+        while let Some(child) = content.first_child() {
+            content.remove(&child);
+        }
+        let devices = app().devices.others();
+        content.set_visible(!devices.is_empty());
+        content.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        content.append(&text(tr("Otros dispositivos"), &["heading", "devices-title"]));
+        for device in devices {
+            let title = trf(if device.playing { "Sonando en %@" } else { "En pausa en %@" }, &[&device.name]);
+            let texts = column(0).with(&text(&title, &[])).with(&text(&device.what(), &["dim-label", "tiny"]));
+            texts.set_hexpand(true);
+            let line = row(10).with(&icon("dromedary-devices-symbolic", &[if device.playing { "accent" } else { "dim-label" }])).with(&texts);
+            let button = gtk::Button::builder().child(&line).css_classes(["flat", "device"]).tooltip_text(tr("Seguir aquí")).build();
+            button.connect_clicked(move |button| {
+                if let Some(popover) = button.ancestor(gtk::Popover::static_type()).and_downcast::<gtk::Popover>() {
+                    popover.popdown();
+                }
+                spawn(app().devices.continue_here(device.clone()));
+            });
+            content.append(&button);
+        }
+    };
+    show(&content);
+    watch(&app().bus, "devices", &content, show);
+    let shown = Rc::new(Cell::new(false));
+    // The popover may be closed in more than one way, but it always goes away.
+    app().devices.list_shown(true);
+    shown.set(true);
+    content.connect_destroy(move |_| {
+        if shown.replace(false) {
+            app().devices.list_shown(false);
+        }
+    });
+    content
 }
 
 // MARK: Queue

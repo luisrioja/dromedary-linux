@@ -45,6 +45,11 @@ pub fn current() -> Option<adw::ApplicationWindow> {
     shared().map(|this| this.window.clone())
 }
 
+/// Whether the user can see it: not hidden, and not covered or in another workspace.
+pub fn is_on_screen() -> bool {
+    shared().is_some_and(|this| this.window.is_visible() && !this.window.is_suspended())
+}
+
 pub fn current_navigation() -> Option<adw::NavigationView> {
     let this = shared()?;
     now_playing::close();
@@ -122,7 +127,7 @@ impl Window {
         let toasts = adw::ToastOverlay::new();
         toasts.set_child(Some(&split));
         toasts.set_vexpand(true);
-        let content = column(0).with(&toasts).with(&player_bar::build()).with(&switcher);
+        let content = column(0).with(&toasts).with(&player_bar::elsewhere()).with(&player_bar::build()).with(&switcher);
         let window = adw::ApplicationWindow::builder()
             .application(application)
             .title("Dromedary")
@@ -180,6 +185,9 @@ impl Window {
         let keys = gtk::EventControllerKey::builder().propagation_phase(gtk::PropagationPhase::Capture).build();
         keys.connect_key_pressed(glib::clone!(#[weak(rename_to = this)] self, #[upgrade_or] glib::Propagation::Proceed, move |_, key, _, state| this.key_pressed(key, state)));
         self.window.add_controller(keys);
+
+        self.window.connect_suspended_notify(|_| app().devices.look());
+        self.window.connect_visible_notify(|_| app().devices.look());
 
         self.window.connect_close_request(glib::clone!(#[weak(rename_to = this)] self, #[upgrade_or] glib::Propagation::Proceed, move |window| {
             this.save_size();

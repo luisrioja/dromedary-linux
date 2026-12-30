@@ -1,7 +1,7 @@
 //! Navidrome client speaking the Subsonic/OpenSubsonic REST API (JSON).
 
 use crate::core::config::Server;
-use crate::core::http::{Date, Error, Http, Result, decode, fetch, null_default};
+use crate::core::http::{Date, Error, Http, Result, decode, fetch, null_default, post_form};
 use gtk::glib;
 use md5::{Digest, Md5};
 use reqwest::Url;
@@ -170,7 +170,34 @@ struct Inner {
 }
 
 const API_VERSION: &str = "1.16.1";
-const CLIENT_NAME: &str = "Dromedary";
+pub const CLIENT_NAME: &str = "Dromedary";
+
+/// What a device of the account is playing.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct NowPlaying {
+    pub username: String,
+    /// The client name it introduced itself with.
+    pub player_name: String,
+    pub state: String,
+    /// Navidrome moves it on by itself.
+    pub position_ms: f64,
+    /// Since its last report.
+    pub minutes_ago: u32,
+    #[serde(flatten)]
+    pub song: Song,
+}
+
+/// The account's saved queue. There is one, whatever the number of devices.
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct PlayQueue {
+    pub current_index: usize,
+    /// Client name of the device that saved it.
+    pub changed_by: String,
+    #[serde(rename = "entry", deserialize_with = "null_default")]
+    pub songs: Vec<Song>,
+}
 
 fn token(password: &str, salt: &str) -> String {
     hex(&Md5::digest(format!("{password}{salt}")))
@@ -193,9 +220,17 @@ impl Subsonic {
         format!("{}@{}", self.0.username, self.0.http.url("", &[]).map(String::from).unwrap_or_default())
     }
 
+    pub fn username(&self) -> &str {
+        &self.0.username
+    }
+
     fn url(&self, endpoint: &str, params: &[(&str, &str)], salt: &str) -> Result<Url> {
+        self.url_as(CLIENT_NAME, endpoint, params, salt)
+    }
+
+    fn url_as(&self, client: &str, endpoint: &str, params: &[(&str, &str)], salt: &str) -> Result<Url> {
         let token = token(&self.0.password, salt);
-        let mut query = vec![("u", self.0.username.as_str()), ("t", &token), ("s", salt), ("v", API_VERSION), ("c", CLIENT_NAME), ("f", "json")];
+        let mut query = vec![("u", self.0.username.as_str()), ("t", &token), ("s", salt), ("v", API_VERSION), ("c", client), ("f", "json")];
         query.extend_from_slice(params);
         self.0.http.url(&format!("/rest/{endpoint}"), &query)
     }
@@ -311,9 +346,54 @@ impl Subsonic {
         self.call::<serde_json::Value>(if starred { "star" } else { "unstar" }, &[(parameter, id)], "").await.map(drop)
     }
 
-    pub async fn scrobble(&self, song: &str, submission: bool) -> Result<()> {
+    /// `client` is the name of this device, or the app's.
+    pub async fn scrobble(&self, client: &str, song: &str, submission: bool) -> Result<()> {
         let submission = if submission { "true" } else { "false" };
-        self.call::<serde_json::Value>("scrobble", &[("id", song), ("submission", submission)], "").await.map(drop)
+        let url = self.url_as(client, "scrobble", &[("id", song), ("submission", submission)], &salt())?;
+        parse::<serde_json::Value>(&fetch(url).await?, "").map(drop)
+    }
+
+    // MARK: Devices (docs/devices.md)
+
+    async fn send_as(&self, client: &str, endpoint: &str, params: &[(&str, &str)]) -> Result<()> {
+        let data = post_form(self.url_as(client, endpoint, params, &salt())?).await?;
+        parse::<serde_json::Value>(&data, "").map(drop)
+    }
+
+    /// Whether the server can tell devices apart and keep their queue.
+    pub async fn supports_devices(&self) -> Result<bool> {
+        #[derive(Deserialize)]
+        struct Extension {
+            name: String,
+        }
+        let extensions: Vec<Extension> = self.call("getOpenSubsonicExtensions", &[], "openSubsonicExtensions").await?.unwrap_or_default();
+        Ok(["playbackReport", "indexBasedQueue"].iter().all(|needed| extensions.iter().any(|extension| extension.name == *needed)))
+    }
+
+    pub async fn report_playback(&self, client: &str, song: &str, state: &str, position: f64, rate: f64) -> Result<()> {
+        let (position, rate) = (((position * 1000.0).max(0.0) as u64).to_string(), rate.to_string());
+        let params = [
+            ("mediaId", song), ("mediaType", "song"), ("positionMs", &position), ("playbackRate", &rate), ("state", state),
+            // The app counts plays itself.
+            ("ignoreScrobble", "true"),
+        ];
+        self.send_as(client, "reportPlayback", &params).await
+    }
+
+    pub async fn save_play_queue(&self, client: &str, songs: &[String], current: usize, position: f64) -> Result<()> {
+        let (current, position) = (current.to_string(), ((position * 1000.0).max(0.0) as u64).to_string());
+        let mut params = vec![("currentIndex", current.as_str()), ("position", &position)];
+        params.extend(songs.iter().map(|id| ("id", id.as_str())));
+        self.send_as(client, "savePlayQueueByIndex", &params).await
+    }
+
+    pub async fn play_queue(&self) -> Result<PlayQueue> {
+        Ok(self.call("getPlayQueueByIndex", &[], "playQueueByIndex").await?.unwrap_or_default())
+    }
+
+    /// Of every account in the server.
+    pub async fn now_playing(&self) -> Result<Vec<NowPlaying>> {
+        self.list("getNowPlaying", &[], "nowPlaying", "entry").await
     }
 
     // MARK: Media URLs

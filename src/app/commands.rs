@@ -27,6 +27,8 @@ pub enum Command {
     Album(String),
     ShuffleLibrary,
     Station(Option<String>),
+    /// Carry on with what plays on another device.
+    Continue(Option<String>),
     Status,
     Quit,
 }
@@ -63,6 +65,7 @@ Commands (they reach the running app, or start it in the background):
   album <id>                play an album
   shuffle-library           100 random songs
   station [name|id]         play a radio station (default: the last one)
+  continue [device]         carry on here with what plays on another of your devices
   open <screen>             nowplaying, home, new, downloads, radio, podcasts, library, search
   status                    what is playing, as JSON
   check-podcasts            look for new episodes, notify and exit (for the systemd timer)
@@ -116,6 +119,7 @@ impl Command {
             "album" => Command::Album(required()?),
             "shuffle-library" => Command::ShuffleLibrary,
             "station" => Command::Station((!text.is_empty()).then_some(text)),
+            "continue" => Command::Continue((!text.is_empty()).then_some(text)),
             "open" => Command::Show(Some(Screen::parse(&required()?).ok_or_else(|| format!("open: unknown screen: {text}"))?)),
             "status" => Command::Status,
             "quit" => Command::Quit,
@@ -161,6 +165,10 @@ impl Command {
             Command::Station(name) => spawn(async move {
                 app().wait_until_ready().await;
                 play_station(name).await;
+            }),
+            Command::Continue(name) => spawn(async move {
+                app().wait_until_ready().await;
+                app().devices.continue_from(name).await;
             }),
             Command::Show(_) | Command::Status | Command::Quit => {}
         }
@@ -262,6 +270,8 @@ mod tests {
         assert_eq!(parse("volume 40"), Ok(Command::Volume(VolumeChange::Set(40.0))));
         assert_eq!(parse("playlist Para correr --shuffle"), Ok(Command::Playlist { name: "Para correr".into(), shuffled: true }));
         assert_eq!(parse("station"), Ok(Command::Station(None)));
+        assert_eq!(parse("continue"), Ok(Command::Continue(None)));
+        assert_eq!(parse("continue iPhone"), Ok(Command::Continue(Some("iPhone".into()))));
         assert_eq!(parse("dromedary://nowplaying"), Ok(Command::Show(Some(Screen::NowPlaying))));
         assert_eq!(parse("open podcasts"), Ok(Command::Show(Some(Screen::Podcasts))));
     }

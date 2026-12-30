@@ -156,6 +156,10 @@ popover.app-menu > contents { padding: 6px; }
 /* MARK: Player */
 
 .player-bar { padding: 4px 12px 4px 8px; border-top: 1px solid alpha(currentColor, .1); background-color: @headerbar_bg_color; }
+.elsewhere-bar { padding: 6px 12px 6px 18px; border-top: 1px solid alpha(currentColor, .1); background-color: alpha(@accent_bg_color, .12); }
+.small-pill { min-height: 26px; padding: 0 14px; border-radius: 99px; font-size: 13px; }
+.devices-title { margin: 6px 0 2px; }
+.device { padding: 6px 8px; font-weight: 400; }
 .player-open { padding: 4px 8px; font-weight: 400; }
 .player-title { font-weight: 600; font-size: 14px; }
 

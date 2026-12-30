@@ -20,6 +20,11 @@
       "de": "%@ ist nicht eingerichtet. Füge es in den Einstellungen hinzu.",
       "nl": "%@ is niet ingesteld. Voeg het toe in Instellingen."
     },
+    "%@ se pausará en unos segundos": {
+      "en": "%@ will pause in a few seconds",
+      "de": "%@ pausiert in wenigen Sekunden",
+      "nl": "%@ pauzeert over enkele seconden"
+    },
     "%lld": {
       "en": "%lld",
       "de": "%lld",
@@ -79,6 +84,11 @@
       "en": "Refresh",
       "de": "Aktualisieren",
       "nl": "Vernieuwen"
+    },
+    "Ahora suena en %@": {
+      "en": "Now playing on %@",
+      "de": "Läuft jetzt auf %@",
+      "nl": "Speelt nu op %@"
     },
     "Ajusta los filtros o muestra los rechazados.": {
       "en": "Adjust the filters or show rejected releases.",
@@ -335,6 +345,11 @@
       "de": "Akzentfarbe",
       "nl": "Accentkleur"
     },
+    "Compartir con mis otros dispositivos": {
+      "en": "Share with my other devices",
+      "de": "Mit meinen anderen Geräten teilen",
+      "nl": "Delen met mijn andere apparaten"
+    },
     "Completado": {
       "en": "Completed",
       "de": "Abgeschlossen",
@@ -515,6 +530,11 @@
       "de": "Pausiert",
       "nl": "Gepauzeerd"
     },
+    "En pausa en %@": {
+      "en": "Paused on %@",
+      "de": "Pausiert auf %@",
+      "nl": "Gepauzeerd op %@"
+    },
     "En tu biblioteca": {
       "en": "In Your Library",
       "de": "In deiner Mediathek",
@@ -685,6 +705,11 @@
       "de": "Meistgehört",
       "nl": "Meest beluisterd"
     },
+    "Lo que suena aquí se ve en tus otros dispositivos y puedes seguir en ellos. Quien tenga cuenta en tu Navidrome verá también el nombre.": {
+      "en": "What plays here shows up on your other devices, and you can carry on there. Anyone with an account on your Navidrome sees the name too.",
+      "de": "Was hier läuft, erscheint auf deinen anderen Geräten, und du kannst dort weiterhören. Wer ein Konto auf deinem Navidrome hat, sieht auch den Namen.",
+      "nl": "Wat hier speelt, zie je op je andere apparaten en je kunt daar verder luisteren. Wie een account op jouw Navidrome heeft, ziet ook de naam."
+    },
     "Marca con una estrella lo que más te guste y aparecerá aquí.": {
       "en": "Star what you like most and it will appear here.",
       "de": "Markiere, was dir am besten gefällt, mit einem Stern, dann erscheint es hier.",
@@ -755,6 +780,11 @@
       "de": "Navidrome ist erforderlich. Lidarr aktiviert „Neu“, Audiobookshelf die Podcasts und Benachrichtigungen zu neuen Folgen.",
       "nl": "Navidrome is verplicht. Lidarr activeert Nieuw, Audiobookshelf de podcasts en meldingen voor nieuwe afleveringen."
     },
+    "Necesita una versión más reciente de Navidrome.": {
+      "en": "It needs a newer version of Navidrome.",
+      "de": "Dafür ist eine neuere Navidrome-Version nötig.",
+      "nl": "Hiervoor is een nieuwere versie van Navidrome nodig."
+    },
     "Ninguno": {
       "en": "None",
       "de": "Keine",
@@ -779,6 +809,16 @@
       "en": "Couldn't connect to the server",
       "de": "Keine Verbindung zum Server",
       "nl": "Kan geen verbinding maken met de server"
+    },
+    "No suena nada en tus otros dispositivos": {
+      "en": "Nothing is playing on your other devices",
+      "de": "Auf deinen anderen Geräten läuft nichts",
+      "nl": "Er speelt niets op je andere apparaten"
+    },
+    "Nombre de este dispositivo": {
+      "en": "Name of this device",
+      "de": "Name dieses Geräts",
+      "nl": "Naam van dit apparaat"
     },
     "Novedades": {
       "en": "New",
@@ -824,6 +864,11 @@
       "en": "Other",
       "de": "Andere",
       "nl": "Overig"
+    },
+    "Otros dispositivos": {
+      "en": "Other devices",
+      "de": "Andere Geräte",
+      "nl": "Andere apparaten"
     },
     "Pausa": {
       "en": "Pause",
@@ -1005,6 +1050,11 @@
       "de": "Mindestanzahl Seeder",
       "nl": "Minimaal aantal seeders"
     },
+    "Seguir aquí": {
+      "en": "Continue here",
+      "de": "Hier weiterhören",
+      "nl": "Hier verder luisteren"
+    },
     "Seguir sonando al cerrar la ventana": {
       "en": "Keep playing when the window closes",
       "de": "Beim Schließen des Fensters weiterspielen",
@@ -1024,6 +1074,11 @@
       "en": "Servers",
       "de": "Server",
       "nl": "Servers"
+    },
+    "Sigue sonando en %@": {
+      "en": "Still playing on %@",
+      "de": "Läuft weiter auf %@",
+      "nl": "Speelt nog steeds op %@"
     },
     "Siguiente": {
       "en": "Next",
@@ -1054,6 +1109,11 @@
       "en": "System",
       "de": "System",
       "nl": "Systeem"
+    },
+    "Sonando en %@": {
+      "en": "Playing on %@",
+      "de": "Läuft auf %@",
+      "nl": "Speelt op %@"
     },
     "Tamaño": {
       "en": "Size",

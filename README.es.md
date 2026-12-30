@@ -138,6 +138,7 @@ comandos que reproducen la arrancan sin ventana.
 | `dromedary shuffle-library` | 100 canciones al azar |
 | `dromedary station "Radio 3"` | Pone una emisora |
 | `dromedary open search` | Abre una pantalla: `nowplaying`, `home`, `new`, `downloads`, `radio`, `podcasts`, `library`, `search` |
+| `dromedary continue [dispositivo]` | Sigue aquí con lo que suena en otro de tus dispositivos |
 | `dromedary status` | Lo que suena, en JSON |
 
 ## Teclado
@@ -157,6 +158,18 @@ comandos que reproducen la arrancan sin ventana.
 | `F5` | Actualizar |
 | `Ctrl` + `W` | Cerrar la ventana; la música sigue |
 | `Ctrl` + `Q` | Salir |
+
+## Tus otros dispositivos
+
+Si Dromedary suena en otro ordenador, un iPhone o un Mac con la misma cuenta de Navidrome, aquí aparece «Sonando en
+iPhone», con un botón para seguir en este equipo, en el mismo segundo y con la misma cola. El otro se pausa solo a los
+pocos segundos. Funciona desde cualquier sitio, sin más cuentas ni servidores que tu Navidrome (una versión reciente:
+comprobado con la 0.66).
+
+Quien tenga cuenta en tu Navidrome puede ver lo que escuchas y el nombre del dispositivo. En Ajustes → Reproducción
+puedes cambiar el nombre o apagar la función.
+
+Cómo funciona, y lo que viene después, está en [`docs/devices.md`](docs/devices.md) (en inglés).
 
 ## Avisos de podcasts
 
@@ -189,6 +202,8 @@ cargo test
 - `src/player/`: libmpv, cola, letras y MPRIS.
 - `src/app/`: estado, favoritos, descargas, sesión, tema y comandos.
 - `src/ui/`: ventana y pantallas. Las listas y cuadrículas solo crean las filas que se ven.
+- `docs/devices.md`: cómo ven y continúan las apps la música de las demás. En `tests/fixtures/devices.json` están los casos
+  que todas tienen que pasar.
 - `i18n/strings.json`: los textos. La clave es el texto en español, y los tests avisan si falta alguna traducción.
 - `dev/make_library.py` genera una biblioteca de prueba para un Navidrome local, y `dev/mock_servers.py` imita a
   Lidarr y Audiobookshelf.

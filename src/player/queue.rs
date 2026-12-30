@@ -49,6 +49,14 @@ impl Queue {
         self.current.map_or(&[], |current| &self.entries[current + 1..])
     }
 
+    /// Up to so many entries before and after the current one, and its place among them.
+    pub fn around(&self, before: usize, after: usize) -> Option<(Vec<Entry>, usize)> {
+        let current = self.current?;
+        let first = current.saturating_sub(before);
+        let entries = self.entries[first..].iter().take(current - first + 1 + after).cloned().collect();
+        Some((entries, current - first))
+    }
+
     pub fn shuffled(&self) -> bool {
         self.shuffled
     }

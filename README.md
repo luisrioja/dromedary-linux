@@ -141,6 +141,7 @@ play something start it without a window.
 | `dromedary shuffle-library` | 100 random songs |
 | `dromedary station "Radio 3"` | Plays a radio station |
 | `dromedary open search` | Opens a screen: `nowplaying`, `home`, `new`, `downloads`, `radio`, `podcasts`, `library`, `search` |
+| `dromedary continue [device]` | Carry on here with what plays on another of your devices |
 | `dromedary status` | What's playing, as JSON |
 
 ## Keyboard
@@ -160,6 +161,18 @@ play something start it without a window.
 | `F5` | Reload |
 | `Ctrl` + `W` | Close the window; the music goes on |
 | `Ctrl` + `Q` | Quit |
+
+## Your other devices
+
+Dromedary on another computer, an iPhone or a Mac, with the same Navidrome account, shows up here while it plays:
+"Playing on iPhone", with a button to continue here, at the same second and with the same queue. The other one pauses by
+itself a few seconds later. It works from anywhere, with no more accounts or servers than your Navidrome (a recent
+version: checked with 0.66).
+
+Anyone with an account on your Navidrome can see what you play and the name of the device. The name can be changed,
+and the feature turned off, in Settings → Playback.
+
+How it works, and what is planned next, is in [`docs/devices.md`](docs/devices.md).
 
 ## Podcast notifications
 
@@ -194,6 +207,8 @@ cargo test
 - `src/player/`: libmpv, queue, lyrics and MPRIS.
 - `src/app/`: state, favorites, downloads, session, theme and commands.
 - `src/ui/`: window and screens. Lists and grids only build the rows in view.
+- `docs/devices.md`: how the apps see and continue each other's music. `tests/fixtures/devices.json` has the cases that all
+  of them have to pass.
 - `i18n/strings.json`: the texts. The key is the Spanish text, and the tests fail if a translation is missing.
 - `dev/make_library.py` makes a music library to test with a local Navidrome, and `dev/mock_servers.py` stands in for
   Lidarr and Audiobookshelf.

@@ -1,9 +1,10 @@
-//! Mini player along the bottom of the window. Clicking it opens the full one.
+//! Mini player along the bottom of the window. Clicking it opens the full one. Above it, what plays on another
+//! device while nothing plays here.
 
 use super::artwork::{Artwork, Shape};
-use super::{cards, column, icon_button, now_playing, row, text, watch, With};
-use crate::app::app;
-use crate::core::i18n::tr;
+use super::{cards, column, icon, icon_button, now_playing, row, text, watch, With};
+use crate::app::{app, spawn};
+use crate::core::i18n::{tr, trf};
 use adw::prelude::*;
 
 pub fn build() -> gtk::Revealer {
@@ -44,5 +45,34 @@ pub fn build() -> gtk::Revealer {
     show_state(&revealer);
     watch(&app().player, "track", &revealer, show_track);
     watch(&app().player, "state", &revealer, show_state);
+    revealer
+}
+
+/// "Playing on iPhone", with a button to carry on here.
+pub fn elsewhere() -> gtk::Revealer {
+    let (title, subtitle) = (text("", &["accent", "small"]), text("", &["dim-label", "tiny"]));
+    let texts = column(0).with(&title).with(&subtitle);
+    texts.set_valign(gtk::Align::Center);
+    texts.set_hexpand(true);
+    let go_on = gtk::Button::builder().label(tr("Seguir aquí")).css_classes(["small-pill", "suggested-action"]).valign(gtk::Align::Center).build();
+    go_on.connect_clicked(|_| {
+        if let Some(device) = app().devices.playing() {
+            spawn(app().devices.continue_here(device));
+        }
+    });
+    let bar = row(12).with(&icon("dromedary-devices-symbolic", &["accent"])).with(&texts).with(&go_on);
+    bar.add_css_class("elsewhere-bar");
+    let revealer = gtk::Revealer::builder().child(&bar).transition_type(gtk::RevealerTransitionType::SlideUp).transition_duration(200).build();
+
+    let show = move |revealer: &gtk::Revealer| {
+        let device = app().devices.playing().filter(|_| !app().player.is_playing());
+        revealer.set_reveal_child(device.is_some());
+        let Some(device) = device else { return };
+        title.set_label(&trf("Sonando en %@", &[&device.name]));
+        subtitle.set_label(&device.what());
+    };
+    show(&revealer);
+    watch(&app().bus, "devices", &revealer, show.clone());
+    watch(&app().player, "state", &revealer, show);
     revealer
 }

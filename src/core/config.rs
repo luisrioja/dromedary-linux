@@ -82,6 +82,10 @@ pub struct Config {
     pub pinned_playlists: Vec<String>,
     /// Audiobookshelf podcasts that notify about new episodes.
     pub notify_podcasts: Vec<String>,
+    /// Announce what plays here to the user's other devices, and show what plays on them.
+    pub share_with_devices: bool,
+    /// How the other devices call this one. Empty: the host name.
+    pub device_name: String,
     pub servers: BTreeMap<Service, Server>,
 }
 
@@ -95,6 +99,8 @@ impl Default for Config {
             keep_playing_on_close: true,
             pinned_playlists: Vec::new(),
             notify_podcasts: Vec::new(),
+            share_with_devices: true,
+            device_name: String::new(),
             servers: BTreeMap::new(),
         }
     }
@@ -108,6 +114,8 @@ pub struct State {
     pub maximized: bool,
     pub volume: f64,
     pub audio_device: String,
+    /// Tells this device from the user's others. Made up the first time it's needed.
+    pub device_id: String,
     pub search_recents: Vec<String>,
     pub last_station: String,
     pub lidarr_quality: i64,
@@ -123,6 +131,7 @@ impl Default for State {
             maximized: false,
             volume: 100.0,
             audio_device: "auto".into(),
+            device_id: String::new(),
             search_recents: Vec::new(),
             last_station: String::new(),
             lidarr_quality: 0,

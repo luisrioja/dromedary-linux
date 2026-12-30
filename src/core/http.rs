@@ -139,6 +139,13 @@ async fn read(response: reqwest::Response) -> Result<Vec<u8>> {
     if status.is_success() { Ok(body.into()) } else { Err(Error::Status(status.as_u16(), String::from_utf8(body.into()).ok())) }
 }
 
+/// Sends the query of the URL as a form, for lists that wouldn't fit in it.
+pub async fn post_form(mut url: Url) -> Result<Vec<u8>> {
+    let form = url.query().unwrap_or_default().to_owned();
+    url.set_query(None);
+    read(CLIENT.post(url).header("content-type", "application/x-www-form-urlencoded").body(form).send().await?).await
+}
+
 pub async fn fetch(url: Url) -> Result<Vec<u8>> {
     read(CLIENT.get(url).send().await?).await
 }
