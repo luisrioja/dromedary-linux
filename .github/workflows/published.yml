@@ -24,7 +24,9 @@ jobs:
         run: |
           pacman-key --init
           pacman-key --add packaging/dromedary.asc
-          pacman-key --lsign-key EB69CD5DA1CDB9B54F04E249BD94563802E401F9
+          key=$(gpg --show-keys --with-colons packaging/dromedary.asc | awk -F: '$1 == "fpr" { print $10; exit }')
+          grep -q "lsign-key $key" README.md
+          pacman-key --lsign-key "$key"
           printf '\n[dromedary]\nSigLevel = Required\nServer = https://github.com/%s/releases/latest/download\n' "$GITHUB_REPOSITORY" >> /etc/pacman.conf
           pacman -Syu --noconfirm dromedary xorg-server-xvfb
           pacman -Qi dromedary | grep -E '^(Version|Validated By)'
