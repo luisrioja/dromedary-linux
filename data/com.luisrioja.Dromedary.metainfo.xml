@@ -36,7 +36,7 @@
     <screenshot><image>https://raw.githubusercontent.com/luisrioja/dromedary-linux/main/docs/library.png</image></screenshot>
   </screenshots>
   <releases>
-    <release version="1.2.0" date="2026-12-30">
+    <release version="1.2.0" date="2026-12-31">
       <description>
         <p>Control your other devices on the same network, and be controlled by them: play, pause, skip, volume, queue, podcasts and radio. Connect with each one once, by comparing a number on both screens.</p>
         <p>Continuing on another device keeps the whole list, instead of only the song.</p>

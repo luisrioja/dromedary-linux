@@ -13,7 +13,7 @@ others. The decisions that are easy to get wrong have test cases in
 | Phase | What it adds | Works | State |
 |---|---|---|---|
 | 1. See and continue | What plays on the others, and a button to carry on here | Anywhere | Linux and Apple |
-| 2. Control | Play, pause, skip, volume and queue of another device | Same network | In development |
+| 2. Control | Play, pause, skip, volume and queue of another device | Same network | Linux and Apple |
 | 3. Relay | The same as 2 | Anywhere | Design below |
 
 ## Phase 1: see and continue
@@ -58,7 +58,7 @@ No heartbeat: the server moves `positionMs` on by itself, and drops an entry som
 have ended. Wait a moment (0.5 s) before each report, so that skipping five songs sends one.
 
 Only songs. Podcasts live in Audiobookshelf, which already remembers the position, and radio has nothing to
-continue. Both arrive with phase 2.
+continue. Both work with phase 2.
 
 ### Saving the queue
 
