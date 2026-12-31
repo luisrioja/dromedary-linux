@@ -207,9 +207,11 @@ the device, the `id` followed by `-remote`, and `remote` as its `kind`. Such a c
 Checked on the same iPhone: iOS freezes the extension some 2 seconds after it has nothing to do, cuts its connections
 without saying so, and sometimes closes it. It only wakes it up for an order. So the extension:
 
-- connects when there's an order, and stays for some 20 seconds, asking the system for that time, before its `bye`,
+- connects when there's an order, and stays for some 20 seconds, asking the system for that time, before its `bye`. iOS may
+  close it before, without a `bye`: it did 10 seconds after the first order, and started it again 5 seconds later,
 - after having been frozen, starts again: a new listener, a new `run` and a new announcement. Getting there takes about a
-  second, most of it for the announcement, since a firewall may only let the other device call,
+  second, most of it for the announcement, since a firewall may only let the other device call. After almost 3 minutes
+  asleep, the first order took 1.1 s and the next 21, some 35 ms each,
 - checks that the connection is still there right after sending, and forgets the orders that a freeze has caught halfway,
 - doesn't take a cut for a pause: the music goes on there. The song is brought up to date with the next order.
 
