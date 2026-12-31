@@ -26,6 +26,8 @@ struct Hello {
     name: String,
     run: String,
     paired: bool,
+    /// Only controls: see `Kind::Remote`.
+    remote: bool,
 }
 
 enum Pairing {
@@ -51,6 +53,12 @@ struct Peer {
     state: State,
     next: Vec<Queued>,
     previous: Vec<WireItem>,
+}
+
+impl Peer {
+    fn is_remote(&self) -> bool {
+        self.hello.as_ref().is_some_and(|hello| hello.remote)
+    }
 }
 
 struct Found {
@@ -183,7 +191,7 @@ impl Links {
     pub fn shown(&self) -> Vec<Shown> {
         let peers = self.peers.borrow();
         let shown = peers.iter().filter_map(|(conn, peer)| {
-            let hello = peer.hello.as_ref().filter(|_| !peer.closing)?;
+            let hello = peer.hello.as_ref().filter(|hello| !peer.closing && !hello.remote)?;
             let what = peer.state.item.as_ref().filter(|_| peer.open).map(text);
             Some(Shown { conn: *conn, id: hello.id.clone(), name: hello.name.clone(), open: peer.open, playing: peer.open && peer.state.playing, what })
         });
@@ -214,7 +222,7 @@ impl Links {
         // By its key: the connection may be replaced by another one with the same device.
         app().deck.control(id, name, state, next, move |message| {
             let links = &app().links;
-            let conn = links.peers.borrow().iter().find(|(_, peer)| peer.key == key && peer.open && !peer.closing).map(|(conn, _)| *conn);
+            let conn = links.peers.borrow().iter().find(|(_, peer)| peer.key == key && peer.open && !peer.closing && !peer.is_remote()).map(|(conn, _)| *conn);
             if let Some(conn) = conn {
                 links.send(conn, message);
             }
@@ -312,9 +320,9 @@ impl Links {
             links.announcing.set(false);
             let queue = links.queue_changed.replace(false).then(own_queue);
             let state = own_state();
-            links.each(|peer| peer.open, |net, conn, _| {
+            links.each(|peer| peer.open, |net, conn, peer| {
                 net.send(conn, state.clone());
-                if let Some(queue) = &queue {
+                if let Some(queue) = queue.as_ref().filter(|_| !peer.is_remote()) {
                     net.send(conn, queue.clone());
                 }
             });
@@ -429,7 +437,7 @@ impl Links {
             ui::pairing::close();
         }
         let id = peer.hello.as_ref().map(|hello| hello.id.clone());
-        let another = self.peers.borrow().values().any(|other| other.key == peer.key && !other.closing);
+        let another = self.peers.borrow().values().any(|other| other.key == peer.key && other.is_remote() == peer.is_remote() && !other.closing);
         if let Some(hello) = peer.hello.filter(|hello| !another && app().deck.target().is_some_and(|(id, _)| id == hello.id)) {
             app().deck.release();
             app().toast(&trf("%@ ya no está disponible", &[&hello.name]));
@@ -449,10 +457,10 @@ impl Links {
             None => return,
         };
         match message {
-            Message::Hello { version, id, name, run, paired, .. } if version >= 1 => {
+            Message::Hello { version, id, name, kind, run, paired } if version >= 1 => {
                 // It may come from a stranger.
                 let name = name.chars().filter(|letter| !letter.is_control()).take(60).collect();
-                self.on_hello(conn, Hello { id, name, run, paired });
+                self.on_hello(conn, Hello { id, name, run, paired, remote: kind == Kind::Remote });
             }
             Message::Bye => self.hang_up(conn),
             Message::PairRequest { .. } | Message::PairNonce { .. } | Message::PairReveal { .. } | Message::PairAccept | Message::PairReject => self.on_pairing(conn, message),
@@ -502,7 +510,7 @@ impl Links {
         };
         // Both may have called at once: they have to agree on which connection stays.
         let twin = |(other, peer): (&Conn, &Peer)| {
-            let hello = peer.hello.as_ref().filter(|_| *other != conn && peer.key == key && !peer.closing)?;
+            let hello = peer.hello.as_ref().filter(|hello| *other != conn && peer.key == key && hello.id == theirs && !peer.closing)?;
             Some((*other, hello.run == run))
         };
         let twin = self.peers.borrow().iter().find_map(twin);
@@ -527,7 +535,10 @@ impl Links {
             peer.pairing = None;
         }
         self.send(conn, own_state());
-        self.send(conn, own_queue());
+        // The lock screen has no use for it.
+        if !self.peers.borrow().get(&conn).is_some_and(Peer::is_remote) {
+            self.send(conn, own_queue());
+        }
         self.changed();
     }
 

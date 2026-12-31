@@ -212,7 +212,9 @@ impl Shared {
                 ServiceEvent::ServiceResolved(service) => {
                     let property = |key: &str| service.get_property_val_str(key).unwrap_or_default().to_owned();
                     let id = property("id");
-                    if id.is_empty() || id == own_id || property("v").parse::<u32>().is_err() {
+                    // Some only want to be called by one device.
+                    let wanted = property("for");
+                    if id.is_empty() || id == own_id || property("v").parse::<u32>().is_err() || (!wanted.is_empty() && wanted != own_id) {
                         continue;
                     }
                     names.insert(service.fullname.clone(), id.clone());

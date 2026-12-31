@@ -194,6 +194,16 @@ Nothing is answered: the next `state` shows the result. Ignore messages and fiel
 differ. Send `state` at least every 10 seconds (`ping` before the connection is open), and drop a connection that has
 been silent for 25: that device has gone to sleep. `bye` announces that one is about to.
 
+### Lock screens
+
+A phone that controls another device goes to sleep when it's locked, and its connection with it. For the controls on its
+lock screen, a piece of the app that outlives it (on iOS, an extension) may make a connection of its own, with the key of
+the device, the `id` followed by `-remote`, and `remote` as its `kind`. Such a connection:
+
+- only controls: it isn't shown as a device, and coexists with the one of the app,
+- gets `state` but not `queue`,
+- announces itself with the `id` of the device that it wants in `for`, in the TXT record, and the others leave it alone.
+
 ### In the interface
 
 Choosing a device makes the whole player show it and control it, with a way back in sight. With a connection open:

@@ -14,6 +14,8 @@ pub enum Kind {
     Phone,
     Tablet,
     Tv,
+    /// The lock screen of a phone whose app sleeps: it only controls, and it isn't one more device.
+    Remote,
     #[default]
     #[serde(other)]
     Other,

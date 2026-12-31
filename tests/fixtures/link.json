@@ -41,6 +41,15 @@
   {
    "type": "hello",
    "version": 1,
+   "id": "a1b2c3-remote",
+   "name": "iPhone",
+   "kind": "remote",
+   "run": "18",
+   "paired": true
+  },
+  {
+   "type": "hello",
+   "version": 1,
    "id": "a1b2c3",
    "name": "iPhone",
    "kind": "phone",
